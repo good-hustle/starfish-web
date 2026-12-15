@@ -911,10 +911,21 @@
     });
     E.kick();
   }, { threshold: .15 });
-  var tio = new IntersectionObserver(function (en) {
-    en.forEach(function (e) { E.tasks.forEach(function (t) { if (t.el === e.target) { t.visible = e.isIntersecting; if (e.isIntersecting) { t.awake = true; t.last = 0; } } }); });
+  // tickers wake 100px before their element scrolls on screen. Measured with getBoundingClientRect on scroll / resize
+  // (an IntersectionObserver only prompts a re-measure for layout changes): rootMargin is ignored in cross-origin
+  // iframes (the Webflow Designer), so it can't be used for this.
+  function nearView(el) {
+    var r = el.getBoundingClientRect(), m = 100;
+    return (r.width > 0 || r.height > 0) && r.bottom > -m && r.top < innerHeight + m && r.right > -m && r.left < innerWidth + m;
+  }
+  function measureTasks() {
+    E.tasks.forEach(function (t) { var v = nearView(t.el); if (v !== t.visible) { t.visible = v; if (v) { t.awake = true; t.last = 0; } } });
     E.kick();
-  }, { rootMargin: "100px" });
+  }
+  var taskTick = false;
+  function pokeTasks() { if (!taskTick) { taskTick = true; requestAnimationFrame(function () { taskTick = false; measureTasks(); }); } }
+  addEventListener("scroll", pokeTasks, { passive: true }); addEventListener("resize", pokeTasks);
+  var tio = new IntersectionObserver(measureTasks);
   // on resize, a glyph still waiting for its turn (after/with/from triggers) stays empty instead of drawing its pattern
   var ro = window.ResizeObserver ? new ResizeObserver(function (en) {
     en.forEach(function (e) { var i = e.target.__dither; if (!i) return; i.resize(); if (i.mode === "reveal" && !i.done) i.paintSolid(); if (i.mode === "glyph") { if (i.waiting) { i.lv.fill(0); i.key.fill(-1); i.commit(0); } else i.paintFinal(); } if (i.mode === "field") i.active = true; });

@@ -22,19 +22,39 @@
      Headlines, body copy and media use the dither engine (js/dither.js). ---------- */
   function reveals() {
     var els = document.querySelectorAll("[data-reveal]");
-    if (REDUCED || !window.IntersectionObserver) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
-    var io = new IntersectionObserver(function (en) {
-      en.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var t = e.target; io.unobserve(t);
-        framed(t, function () {
-          t.classList.add("is-in");
-          t.querySelectorAll("[data-count]").forEach(countUp);
-          if (t.matches("[data-count]")) countUp(t);
-        });
+    if (REDUCED) { els.forEach(function (e) { e.classList.add("is-in"); }); return; }
+    // in when 20% of it is on screen above the bottom 8% of the viewport
+    inView(els, .2, .08, function (t) {
+      framed(t, function () {
+        t.classList.add("is-in");
+        t.querySelectorAll("[data-count]").forEach(countUp);
+        if (t.matches("[data-count]")) countUp(t);
       });
-    }, { threshold: .2, rootMargin: "0px 0px -8% 0px" });
-    els.forEach(function (e) { io.observe(e); });
+    });
+  }
+
+  /* ---------- inView(els, ratio, bottom, fn): calls fn(el) once, when `ratio` of el's height is on screen above
+     the bottom `bottom` fraction of the viewport. Measured with getBoundingClientRect on scroll / resize (an
+     IntersectionObserver only prompts a re-measure for layout changes): rootMargin is ignored when the page runs in a
+     cross-origin iframe (the Webflow Designer), so it can't be used for timing. ---------- */
+  function inView(els, ratio, bottom, fn) {
+    var left = [].slice.call(els), ticking = false, io;
+    if (!left.length) return;
+    function scan() {
+      ticking = false;
+      var lim = innerHeight * (1 - bottom), vw = innerWidth;
+      left = left.filter(function (el) {
+        var r = el.getBoundingClientRect(); if (!r.width && !r.height) return true;
+        var vis = Math.min(r.bottom, lim) - Math.max(r.top, 0);
+        if (vis > 0 && r.right > 0 && r.left < vw && vis >= r.height * ratio) { io && io.unobserve(el); fn(el); return false; }
+        return true;
+      });
+      if (!left.length) { removeEventListener("scroll", poke); removeEventListener("resize", poke); io && io.disconnect(); }
+    }
+    function poke() { if (!ticking) { ticking = true; requestAnimationFrame(scan); } }
+    addEventListener("scroll", poke, { passive: true }); addEventListener("resize", poke);
+    if (window.IntersectionObserver) { io = new IntersectionObserver(poke, { threshold: [0, ratio, 1] }); left.forEach(function (e) { io.observe(e); }); }
+    poke();
   }
 
   /* ---------- Capability carousel ----------
