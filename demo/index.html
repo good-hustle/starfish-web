@@ -392,21 +392,21 @@ h1,h2,h3,p{margin:0;font-weight:400}
 
 <!-- ============ Technology (light) ============ -->
 <style>
-.tech{padding-bottom:6.375rem}
-.tech__light{position:relative;margin:0 var(--frame);height:47.5rem;background:var(--ink);color:#272727;overflow:hidden}
+.tech{padding-bottom:6.375rem;background:var(--ink)}
+.tech__light{position:relative;height:47.5rem;background:var(--ink);color:#272727;overflow:hidden}
 .tech__ascii{position:absolute;inset:0}
-.tech__head{position:relative;z-index:1;padding:6rem 0 0 2rem;width:38rem}
+.tech__head{position:relative;z-index:1;padding:6rem 0 0 calc(var(--frame) + 2rem);width:calc(var(--frame) + 38rem)}
 .tech__head h2{font:500 1.375rem/1.35 var(--mono);width:max-content;max-width:100%}
 .tech__head p{font:400 1.25rem/1.5 var(--sans);color:#6f6d6a;margin-top:2.5rem;max-width:36rem}
 .tech__head p b{font-weight:400;color:#272727}
 .tech__head .btn{margin-top:3rem}
 .cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4375rem;margin:-14.125rem 4rem 0}
+.tc{position:relative}
 .tc__img{aspect-ratio:422/427;overflow:hidden;background:#151515}
 .tc__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tc:hover .tc__img img{transform:scale(1.04)}
-.tc h3{font:400 1.75rem/1.44 var(--sans);color:#fff;margin-top:1.5rem}
-.tc p{font:300 1.125rem/1.44 var(--sans);color:var(--mute);margin-top:.375rem}
-@media (max-width:760px){.tech__light{height:auto;padding-bottom:22rem}.tech__head{width:auto;padding:3rem 1.5rem 0}.cards{grid-template-columns:1fr;margin:-18rem 1.5rem 0;gap:2.5rem}}
+.tc h3{position:absolute;left:1.5rem;right:1.5rem;bottom:1.25rem;z-index:3;margin:0;font:400 1.75rem/1.24 var(--sans);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
+@media (max-width:760px){.tech__light{height:auto;padding-bottom:22rem}.tech__head{width:auto;padding:3rem calc(var(--frame) + 1.5rem) 0}.cards{grid-template-columns:1fr;margin:-18rem 1.5rem 0;gap:2.5rem}}
 </style>
 <section class="sec tech" id="technology" aria-labelledby="tech-h" data-frame>
   <div class="tech__light">
@@ -419,9 +419,9 @@ h1,h2,h3,p{margin:0;font-weight:400}
     </div>
   </div>
   <div class="cards">
-    <article class="tc"><div class="tc__img" id="tc0" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:28% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc0" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">No custom interface required</span></h3><p data-dither-fade data-fade-with="#tc0">Otter's capture mechanism docks with unprepared surfaces. Operators don't need to install docking ports or standard interfaces, so satellites already in orbit can be serviced.</p></article>
-    <article class="tc"><div class="tc__img" id="tc1" data-dither="reveal" data-style="flip" data-content="media" data-delay="350" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:55% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc1" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">When and where you need it</span></h3><p data-dither-fade data-fade-with="#tc1">Otter is offered as a service. Because it finds and docks with satellites on its own, in LEO or GEO, you can call on Otter when and where you need it.</p></article>
-    <article class="tc"><div class="tc__img" id="tc2" data-dither="reveal" data-style="flip" data-content="media" data-delay="700" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:88% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc2" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Affordable by design</span></h3><p data-dither-fade data-fade-with="#tc2">With the hard part in software, Otter stays compact. It's faster to build, can share a ride to orbit and runs on efficient electric thrusters, keeping servicing affordable enough to become routine.</p></article>
+    <article class="tc"><div class="tc__img" id="tc0" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:28% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc0" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">No custom interface required</span></h3></article>
+    <article class="tc"><div class="tc__img" id="tc1" data-dither="reveal" data-style="flip" data-content="media" data-delay="350" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:55% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc1" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">When and where you need it</span></h3></article>
+    <article class="tc"><div class="tc__img" id="tc2" data-dither="reveal" data-style="flip" data-content="media" data-delay="700" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:88% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc2" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Affordable by design</span></h3></article>
   </div>
 </section>
 
