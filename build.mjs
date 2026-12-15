@@ -15,9 +15,19 @@ function size(out) {
   const raw = readFileSync(out);
   console.log(`${out.padEnd(28)} ${(raw.length / 1024).toFixed(1).padStart(6)} KB  ${(gzipSync(raw).length / 1024).toFixed(1).padStart(5)} KB gzip`);
 }
+// The Otter ASCII worker is bundled first and inlined into fx-otter-ascii as a string: the effect starts it from a
+// Blob URL (a worker can't be loaded straight from the CDN on the site's own domain), and it stays one file.
+const worker = await esbuild.build({ ...common, banner: undefined, entryPoints: ["src/fx/otter-worker.js"], write: false });
+const workerSource = {
+  name: "otter-worker-source",
+  setup(b) {
+    b.onResolve({ filter: /^otter-worker-source$/ }, () => ({ path: "otter-worker-source", namespace: "inline" }));
+    b.onLoad({ filter: /.*/, namespace: "inline" }, () => ({ contents: `export default ${JSON.stringify(worker.outputFiles[0].text)};`, loader: "js" }));
+  },
+};
 for (const [name, entry] of Object.entries(entries)) {
   const out = `dist/${name}.min.js`;
-  await esbuild.build({ ...common, entryPoints: [entry], outfile: out });
+  await esbuild.build({ ...common, entryPoints: [entry], outfile: out, plugins: [workerSource] });
   size(out);
 }
 // behaviour styles: states, curtains, generated elements (Webflow carries only layout)

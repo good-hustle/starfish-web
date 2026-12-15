@@ -39,12 +39,12 @@ src/dither.js        the dither / pixel-glyph engine
 src/site.js          intro, section frames, nav, menu, carousel, link hovers, …
 src/loader.js        loads the heavy effects on demand
 src/fx/*.js          globe, tessellation, ASCII Earth, Otter ASCII
+                     (otter-render.js draws, otter-worker.js runs it in a Web Worker, otter-ascii.js measures the page)
 src/starfish.css     behaviour styles (states, curtains, generated elements)
 docs/ATTRIBUTES.md   the attribute contract with the Webflow components
 ```
 
 ## Still to do before the build
 
-- Otter ASCII: move rendering to a Web Worker (OffscreenCanvas), or cut the grid.
 - Remove prototype-only helpers (`data-reload`, `data-menu-preview`).
 - Fix the phone "Proven in orbit" headline overflow.

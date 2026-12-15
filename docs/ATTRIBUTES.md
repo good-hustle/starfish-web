@@ -148,8 +148,10 @@ Defaults in **bold** are the locked settings (see the effects spec in the Starfi
 
 `data-counter="#id"` (element that counts to "2,000+"), `data-font` (px, 7).
 
-### Otter ASCII — `data-otter-ascii` (fx-otter-ascii, 7.9 KB gzip)
+### Otter ASCII — `data-otter-ascii` (fx-otter-ascii, 13.4 KB gzip)
 
-`data-theme` (`dark`·`light`), `data-bg` / `data-ink` / `data-accent`, `data-avoid`, `data-pad`, `data-fit`, `data-fit-region`, `data-min-size`, `data-target-x` / `-y`, `data-hud`, `data-earth`, `data-earth-pos`, `data-orient`, `data-font`, `data-hud-font`, `data-block`, `data-fps`, `data-loop`. Children marked `data-ascii-avoid` / `data-ascii-block` shape the layout.
+`data-theme` (`dark`·`light`), `data-bg` / `data-ink` / `data-accent`, `data-avoid`, `data-pad`, `data-fit`, `data-fit-region`, `data-min-size`, `data-target-x` / `-y`, `data-hud`, `data-earth`, `data-earth-pos`, `data-orient`, `data-font`, `data-hud-font`, `data-block`, `data-fps`, `data-loop`, `data-worker`. Children marked `data-ascii-avoid` / `data-ascii-block` shape the layout.
+
+Frames are drawn in a Web Worker on an OffscreenCanvas, so the animation costs the page's main thread almost nothing. It falls back to drawing on the main thread, with identical pixels, when the browser has no OffscreenCanvas 2D (Safari before 16.4), when the worker can't start or fails, when the canvas text smoothing can't be matched in the worker, and for reduced motion (one still frame). `data-worker="false"` forces the main thread.
 
 After adding effect markup later (CMS load-more), call `Starfish.loadEffects()`.
