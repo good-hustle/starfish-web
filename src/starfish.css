@@ -19,30 +19,31 @@ html :where(.dm){padding-top:.14em;padding-bottom:.14em;margin-top:-.14em;margin
 [data-reveal]{opacity:0;transition:opacity .7s ease}
 [data-reveal].is-in{opacity:1}
 
-/* ---------- Hero intro: crosshairs split from the centre, opening a frame onto the page (site.js intro) ---------- */
-.intro{display:none;position:fixed;inset:0;z-index:60;pointer-events:none}
-html.intro-pending .intro,html.intro-on .intro{display:block}   /* only when the intro script runs */
-.intro__frame{position:absolute;top:50%;bottom:50%;left:50%;right:50%;border:1px solid rgba(190,190,190,.55);box-shadow:0 0 0 200vmax #000;
+/* ---------- Hero intro ([data-intro] > [data-intro-frame]): crosshairs ([data-intro-xh]) split from the centre,
+   opening a frame onto the page (site.js intro) ---------- */
+[data-intro]{display:none;position:fixed;inset:0;z-index:60;pointer-events:none}
+html.intro-pending [data-intro],html.intro-on [data-intro]{display:block}   /* only when the intro script runs */
+[data-intro-frame]{position:absolute;top:50%;bottom:50%;left:50%;right:50%;border:1px solid rgba(190,190,190,.55);box-shadow:0 0 0 200vmax #000;
   transition:top .65s cubic-bezier(.75,0,.2,1),bottom .65s cubic-bezier(.75,0,.2,1),left .75s cubic-bezier(.75,0,.2,1),right .75s cubic-bezier(.75,0,.2,1),box-shadow .55s ease,border-color .55s ease}
-.intro.is-v .intro__frame{top:3.75rem;bottom:2.75rem}
-.intro.is-h .intro__frame{left:var(--frame,2rem);right:var(--frame,2rem)}
-.intro.is-done .intro__frame{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
-html.intro-pending .xh--fixed{opacity:0}
-html.intro-on .xh--fixed{z-index:61;opacity:0;transition:opacity .25s ease}   /* position follows the frame's corners (site.js) */
-html.intro-on.intro-shown .xh--fixed{opacity:1}
+[data-intro].is-v [data-intro-frame]{top:3.75rem;bottom:2.75rem}
+[data-intro].is-h [data-intro-frame]{left:var(--frame,2rem);right:var(--frame,2rem)}
+[data-intro].is-done [data-intro-frame]{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
+html.intro-pending [data-intro-xh]{opacity:0}
+html.intro-on [data-intro-xh]{z-index:61;opacity:0;transition:opacity .25s ease}   /* position follows the frame's corners (site.js) */
+html.intro-on.intro-shown [data-intro-xh]{opacity:1}
 /* nav waits above the screen until the hero sequence has finished */
-.navbar{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-html.nav-wait .navbar{transform:translateY(-110%)}
+[data-nav]{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html.nav-wait [data-nav]{transform:translateY(-110%)}
 
-/* ---------- Hero: centre line draws out when the headline starts (heroLine), panel opens from it ([data-open]),
-   periodic orange shine through the kicker (heroWipe) ---------- */
-.hero__rule{transition:transform .8s cubic-bezier(.65,0,.25,1)}
-.hero>.xh--line{transition:opacity .4s ease .55s}
-.hero.line-wait .hero__rule{transform:scaleX(0)}
-.hero.line-wait>.xh--line{opacity:0;transition:none}
+/* ---------- Hero: centre line draws out when the headline starts ([data-line] > [data-line-rule], [data-line-xh]),
+   the panel opens from it ([data-open]), periodic orange shine through the kicker ([data-shine]) ---------- */
+[data-line-rule]{transition:transform .8s cubic-bezier(.65,0,.25,1)}
+[data-line-xh]{transition:opacity .4s ease .55s}
+.line-wait [data-line-rule]{transform:scaleX(0)}
+.line-wait [data-line-xh]{opacity:0;transition:none}
 .hero__panel[data-open]{clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
 .hero__panel[data-open].is-open{clip-path:inset(0 0 0 0)}
-.hero__kick .kick-shine{background:linear-gradient(90deg,var(--kc) 0 36%,#ff7900 46% 54%,var(--kc) 64% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kickShine 1.4s cubic-bezier(.45,0,.25,1) forwards}
+[data-shine] .kick-shine{background:linear-gradient(90deg,var(--kc) 0 36%,#ff7900 46% 54%,var(--kc) 64% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kickShine 1.4s cubic-bezier(.45,0,.25,1) forwards}
 @keyframes kickShine{from{background-position:100% 0}to{background-position:0 0}}
 
 /* ---------- Section frames ([data-frame], site.js sectionFrames): the box's huge shadow is the curtain; .sframe clips
@@ -60,36 +61,37 @@ html.nav-wait .navbar{transform:translateY(-110%)}
 .sframe.is-armed .xh{opacity:1}
 .sframe.is-done .xh{opacity:0;transition:opacity .4s ease}
 
-/* ---------- Menu overlay (site.js menu): centre line opens horizontally, contact fades in ---------- */
-.menu[hidden]{display:none}
+/* ---------- Menu overlay ([data-menu], opened by [data-menu-toggle]): centre line opens horizontally, contact fades
+   in. Parts by class: .menu__panel, .menu__frame (4 .xh), .menu__contact, .menu__sub, .menu__plus ---------- */
+[data-menu][hidden]{display:none}
 .menu__panel{clip-path:inset(0 50% 0 50%);transition:clip-path .55s cubic-bezier(.75,0,.2,1)}
-.menu.is-open .menu__panel{clip-path:inset(0 0 0 0)}
+[data-menu].is-open .menu__panel{clip-path:inset(0 0 0 0)}
 .menu__frame{position:absolute;top:3.75rem;bottom:2.75rem;left:50%;right:50%;border-left:1px solid rgba(190,190,190,.55);border-right:1px solid rgba(190,190,190,.55);pointer-events:none;
   transition:left .55s cubic-bezier(.75,0,.2,1),right .55s cubic-bezier(.75,0,.2,1),border-color .35s ease .45s,opacity .2s}
-.menu.is-open .menu__frame{left:var(--frame,2rem);right:var(--frame,2rem);border-color:transparent}
+[data-menu].is-open .menu__frame{left:var(--frame,2rem);right:var(--frame,2rem);border-color:transparent}
 .menu__frame .xh{transition:opacity .35s ease .45s}
 .menu__frame .xh:nth-child(1){left:0;top:0}.menu__frame .xh:nth-child(2){left:100%;top:0}.menu__frame .xh:nth-child(3){left:0;top:100%}.menu__frame .xh:nth-child(4){left:100%;top:100%}
-.menu.is-open .menu__frame .xh{opacity:0}
-.menu.is-closing .menu__frame{transition:left .45s cubic-bezier(.75,0,.2,1),right .45s cubic-bezier(.75,0,.2,1)}
-.menu.is-closing .menu__frame,.menu.is-closing .menu__frame .xh{border-color:rgba(190,190,190,.55);opacity:1;transition-delay:0s}
-.menu.is-closing .menu__panel{transition:clip-path .45s cubic-bezier(.75,0,.2,1)}
+[data-menu].is-open .menu__frame .xh{opacity:0}
+[data-menu].is-closing .menu__frame{transition:left .45s cubic-bezier(.75,0,.2,1),right .45s cubic-bezier(.75,0,.2,1)}
+[data-menu].is-closing .menu__frame,[data-menu].is-closing .menu__frame .xh{border-color:rgba(190,190,190,.55);opacity:1;transition-delay:0s}
+[data-menu].is-closing .menu__panel{transition:clip-path .45s cubic-bezier(.75,0,.2,1)}
 .menu__contact{opacity:0;transition:opacity .6s ease}
-.menu.is-shown .menu__contact{opacity:1;transition-delay:.45s}
+[data-menu].is-shown .menu__contact{opacity:1;transition-delay:.45s}
 /* future-state "Vehicles" group expands in place */
-.menu__group.is-expanded .menu__plus::after{transform:rotate(0)}
+[data-menu-future].is-expanded .menu__plus::after{transform:rotate(0)}
 .menu__sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.75,0,.2,1)}
-.menu__group.is-expanded .menu__sub{grid-template-rows:1fr}
+[data-menu-future].is-expanded .menu__sub{grid-template-rows:1fr}
 .menu__sub>ul{overflow:hidden}
 /* menu icon becomes a close icon while open */
-.nav__menu span{transition:transform .35s cubic-bezier(.75,0,.2,1),opacity .2s}
-.nav__menu[aria-expanded="true"] span:nth-child(1){transform:translateY(calc(.5rem - .5px)) rotate(45deg)}
-.nav__menu[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav__menu[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-.5rem + .5px)) rotate(-45deg)}
+[data-menu-toggle] span{transition:transform .35s cubic-bezier(.75,0,.2,1),opacity .2s}
+[data-menu-toggle][aria-expanded="true"] span:nth-child(1){transform:translateY(calc(.5rem - .5px)) rotate(45deg)}
+[data-menu-toggle][aria-expanded="true"] span:nth-child(2){opacity:0}
+[data-menu-toggle][aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-.5rem + .5px)) rotate(-45deg)}
 html.menu-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.menu__panel,.menu__frame,.menu__contact{transition:none!important}}
 
 /* ---------- Link hovers (site.js navFx): top nav = four corner ticks open out; menu rows = decode ---------- */
-a[data-navfx]{display:inline-block}
+a[data-navfx="frame"]{display:inline-block}
 .nfx-c{display:inline-block;text-align:center;overflow:hidden;vertical-align:top}
 .nfx-c.is-run{color:var(--orange,#ff7900)}
 .nfx-fr{position:absolute;left:50%;right:50%;top:-.3rem;bottom:-.3rem;pointer-events:none;transition:left .32s cubic-bezier(.75,0,.2,1),right .32s cubic-bezier(.75,0,.2,1),opacity .2s;opacity:0}
@@ -106,15 +108,15 @@ a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
 
 /* ---------- Capability carousel ([data-carousel]) ---------- */
 /* one clip per capability: the active clip sits on top; a new one wipes in over the last */
-.caps__clip{visibility:hidden}
-.caps__clip.is-prev{visibility:visible;z-index:1}.caps__clip.is-on{visibility:visible;z-index:2}
+[data-clip]{visibility:hidden}
+[data-clip].is-prev{visibility:visible;z-index:1}[data-clip].is-on{visibility:visible;z-index:2}
 .slide{opacity:0;transform:translateY(.75rem);transition:opacity .6s,transform .6s;pointer-events:none}
 .slide.is-active{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .25s,transform .6s .25s}
 /* index: one segment per capability */
 .card__index{opacity:0;transform:translateY(.75rem);transition:opacity .7s .9s,transform .9s .9s cubic-bezier(.2,.7,.2,1)}
 .card.is-open>.card__index{opacity:1;transform:none}
-.card__index button.is-active{color:var(--orange,#ff7900)}
-.card__index button:not(.is-active){display:none}
+[data-progress].is-active{color:var(--orange,#ff7900)}
+[data-progress]:not(.is-active){display:none}
 /* card opens on view ([data-open]): glass unrolls downward, bottom crosshairs ride the edge, content fades in after */
 .card .card__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.75,0,.2,1)}
 .card .xh--bot{transform:translateY(calc(1.125rem - var(--ch)));transition:transform 1.2s cubic-bezier(.75,0,.2,1)}

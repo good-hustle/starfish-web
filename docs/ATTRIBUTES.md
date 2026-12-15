@@ -110,15 +110,20 @@ Defaults in **bold** are the locked settings (see the effects spec in the Starfi
 | `data-open` | element | Adds `.is-open` once (CSS does the animation). Value: empty (on view), `from:#id` (+`data-open-delay` ms), or `after:#id`. Fires `dither:start` / `dither:revealed`. |
 | `data-reveal` | element | Plain fade-in on view; with `data-count="2000"` (+`data-suffix="+"`) counts up. |
 | `data-autopause` | video | Plays only while on screen. `data-start="5.5"` = first play starts at that second. `data-still` = time shown for reduced motion. |
-| `data-carousel` | section | Capability carousel. Children: `[data-slide]` (one per item), `[data-tag="n"]` (anything that selects item n: globe labels, index numbers), `[data-prev]`, `[data-next]`, optional `[data-index]`, optional `[data-clip]` wrappers around one `<video>` each. With clips, each clip plays once then advances; hovering the card holds it. |
-| `data-navfx="frame"` | link | Corner-tick hover. |
+| `data-carousel` | section | Capability carousel. Children: `[data-slide]` (one per item), `[data-tag="n"]` (anything that selects item n: globe labels, index numbers), `[data-prev]`, `[data-next]`, optional `[data-index]`, optional `[data-clip]` wrappers around one `<video>` each. With clips, each clip plays once then advances; hovering the `[data-hold]` element (the card) holds it, and each `[data-progress][data-tag="n"]` gets `--p` (0..1) while clip n plays. |
+| `data-navfx` | link | `frame` = corner-tick hover (top nav). `decode` = the title scrambles then locks in (menu rows; scrambles the row's `[data-menu-title]`). |
 | `data-flapboard="from:#id"` | text | Split-flap text, `data-delay` ms after `#id` starts. |
+| `data-intro` | overlay | Hero intro: crosshairs split from the centre and open a frame onto the page, then it fires `dither:revealed` (the hero video waits with `data-wait="#<its id>"`). Needs a `[data-intro-frame]` child. Skipped for reduced motion or when the page loads scrolled down. |
+| `data-intro-xh` | crosshair | Rides a corner of the intro frame while it opens (fixed screen-corner crosshairs). |
+| `data-nav="from:#id"` | navbar | Held above the screen (`html.nav-wait`) until `#id` starts (the hero's glass panel), or the visitor scrolls. |
+| `data-nav-shape` | navbar background | Cut to one glass outline: strip plus centred tab, rebuilt on resize. |
+| `data-line="from:#id"` | hero | Its `[data-line-rule]` draws out from the centre and its `[data-line-xh]` crosshairs appear when `#id` (the headline) starts. |
+| `data-shine` | text | Every 6–10 s an orange gradient slides through the letters, after its reveal. |
+| `data-menu` | overlay | The menu. Opened by `[data-menu-toggle]` (gets `aria-expanded`). Parts: `[data-menu-title]` (row titles, flip in one by one), `[data-menu-num]` (row numbers, renumbered), glyph strips replay, field streams start. Layout parts by class: `.menu__panel`, `.menu__frame` (4 `.xh`), `.menu__contact`, `.menu__sub`, `.menu__plus`. |
 | `data-menu-close` | link in menu | Closes the menu, then scrolls to the link's target. |
-| `data-menu-future` | menu group | Future-state "Vehicles" group (hidden at launch). |
+| `data-menu-future` | menu group | Future-state "Vehicles" group (hidden at launch; on with `?vehicles`). Replaces the item marked `data-menu-present`. |
 | `data-menu-preview` | button | **Prototype only.** Remove for the build. |
 | `data-reload` | button | **Prototype only.** Remove for the build. |
-
-Fixed IDs the core looks for: `#intro`, `#hero-panel`, `#hero-kick`, `#menu`. (These become component settings in a later version.)
 
 ---
 

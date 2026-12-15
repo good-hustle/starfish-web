@@ -75,8 +75,8 @@
     tags.forEach(function (t) { t.addEventListener("click", function () { show(+t.dataset.tag); restart(); }); });
     /* clips: [data-clip] in the stage, one per slide. Each plays once, then the carousel moves on; while the pointer
        is over the card the current clip loops instead. A new clip wipes in over the last (Dither no-cover flip). */
-    var clips = [].slice.call(root.querySelectorAll("[data-clip]")), card = root.querySelector(".card"),
-        bars = root.querySelectorAll(".card__index button"), live = false, onScreen = true, hold = false, raf = 0;
+    var clips = [].slice.call(root.querySelectorAll("[data-clip]")), card = root.querySelector("[data-hold]"),
+        bars = root.querySelectorAll("[data-progress]"), live = false, onScreen = true, hold = false, raf = 0;
     function vid(k) { return clips[k] && clips[k].querySelector("video"); }
     function tick() {
       raf = 0; var v = vid(i); if (!v) return;
@@ -93,7 +93,7 @@
     }
     function swap(e) {
       if (!clips.length) return;
-      var k = e.detail.index, prev = root.querySelector(".caps__clip.is-on");
+      var k = e.detail.index, prev = root.querySelector("[data-clip].is-on");
       clips.forEach(function (c, n) { var v = vid(n); if (n !== k && v) v.pause(); });
       var c = clips[k], v = vid(k); if (v.preload === "none") v.preload = "auto";
       try { v.currentTime = 0; } catch (x) {}
@@ -188,21 +188,26 @@
     });
   }
 
-  /* ---------- Hero intro: crosshairs split from the centre (vertical, then horizontal) opening a frame onto the
-     page; then announces dither:revealed on #intro so the video mask starts (hero-bg data-wait="#intro").
-     The nav (html.nav-wait) slides down together with the glass panel opening (#hero-panel announces dither:start).
+  /* ---------- Hero intro ([data-intro], with a [data-intro-frame] inside): crosshairs ([data-intro-xh]) split from
+     the centre (vertical, then horizontal) opening a frame onto the page; then announces dither:revealed on the intro
+     so the video mask starts (hero-bg data-wait="#<intro id>").
+     The nav (html.nav-wait) slides down when the element named by its data-nav="from:#id" starts (the glass panel).
      Skipped for reduced motion or when the page loads scrolled down. ---------- */
+  function navCue() {
+    var nav = document.querySelector("[data-nav]"), v = nav && nav.getAttribute("data-nav") || "";
+    return v.indexOf("from:") === 0 ? document.querySelector(v.slice(5)) : null;
+  }
   function intro() {
-    var root = document.documentElement, el = document.getElementById("intro");
+    var root = document.documentElement, el = document.querySelector("[data-intro]");
     var navIn = function () { root.classList.remove("nav-wait"); };
     if (!el) { navIn(); return; }
     var done = function () { el.__revealed = true; el.dispatchEvent(new CustomEvent("dither:revealed")); };
-    var panel = document.getElementById("hero-panel");
+    var panel = navCue();
     if (panel) panel.addEventListener("dither:start", function (e) { if (e.target === panel) navIn(); });
     addEventListener("scroll", function sc() { if (scrollY > 80) { navIn(); removeEventListener("scroll", sc); } }, { passive: true });
     setTimeout(navIn, 9000);                                   // safety net
     if (REDUCED || scrollY > 80) { root.classList.remove("intro-pending"); el.remove(); navIn(); done(); return; }
-    var frame = el.querySelector(".intro__frame"), xs = [].slice.call(document.querySelectorAll(".xh--fixed"));
+    var frame = el.querySelector("[data-intro-frame]"), xs = [].slice.call(document.querySelectorAll("[data-intro-xh]"));
     // each crosshair rides one corner of the frame: work out which corner from its resting position
     var homes = xs.map(function (x) { var b = x.getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; });
     var follow = true;
@@ -260,7 +265,7 @@
         var r = sec.getBoundingClientRect(), vh = innerHeight;
         if (r.bottom <= 0 || r.top >= vh) return false;                       // not on screen
         if (!(r.top <= vh * .75 || (r.top >= 0 && r.bottom <= vh) || (idle && vh - r.top >= vh * .08))) return false;
-        var intro = document.getElementById("intro");
+        var intro = document.querySelector("[data-intro]");
         if (intro && !intro.__revealed) intro.addEventListener("dither:revealed", function () { setTimeout(play, 700); }, { once: true });
         else setTimeout(play, 180);
         return true;
@@ -281,24 +286,26 @@
     if (pending.length) { addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll(); }
   }
 
-  /* ---------- Menu overlay. The menu icon opens #menu: a centre line with grey crosshairs opens horizontally
+  /* ---------- Menu overlay. [data-menu-toggle] opens [data-menu]: a centre line with grey crosshairs opens horizontally
      (like the section frames), the rows flip in one after another, the contact block fades in, a quiet data
      stream runs in the bottom-left corner. Closes with the close icon, Escape, picking a row, or a click on the
      backdrop lines. Focus moves into the menu and is kept there while open; it returns to the menu icon.
      Future state: ?vehicles shows "Vehicles" as an expandable group in place of the Otter row. ---------- */
   function menu() {
-    var m = document.getElementById("menu"), btn = document.querySelector(".nav__menu"); if (!m || !btn) return;
+    var m = document.querySelector("[data-menu]"), btn = document.querySelector("[data-menu-toggle]"); if (!m || !btn) return;
     var root = document.documentElement, open = false, busy = 0;
     // future state: "Vehicles" group in place of the Otter row. On with ?vehicles, or the prototype-only switch in the menu.
-    var g = m.querySelector("[data-menu-future]"), otterLi = m.querySelector('.menu__list > li > a.menu__row[href="#otter"]');
-    otterLi = otterLi && otterLi.parentNode;
-    g.querySelector("button").addEventListener("click", function () {
+    var g = m.querySelector("[data-menu-future]"), otterLi = m.querySelector("[data-menu-present]");
+    g && g.querySelector("button").addEventListener("click", function () {
       var on = g.classList.toggle("is-expanded"); this.setAttribute("aria-expanded", on);
     });
+    // items of the menu not hidden by the present / future switch
+    function shown(sel) { return [].filter.call(m.querySelectorAll(sel), function (el) { return !el.closest("li[hidden]"); }); }
     function renumber() {
-      [].forEach.call(m.querySelectorAll(".menu__list > li:not([hidden]) > .menu__row .menu__i"), function (el, i) { el.textContent = (i < 9 ? "0" : "") + (i + 1); });
+      shown("[data-menu-num]").forEach(function (el, i) { el.textContent = (i < 9 ? "0" : "") + (i + 1); });
     }
     function setFuture(on) {
+      if (!g) { renumber(); return; }
       g.hidden = !on; if (otterLi) otterLi.hidden = on;
       if (!on) { g.classList.remove("is-expanded"); g.querySelector("button").setAttribute("aria-expanded", "false"); }
       var sw = m.querySelector("[data-menu-preview]"); if (sw) { sw.setAttribute("aria-pressed", on); sw.textContent = on ? "Preview: future nav (on)" : "Preview: future nav"; }
@@ -308,7 +315,7 @@
     var sw = m.querySelector("[data-menu-preview]");
     sw && sw.addEventListener("click", function () {
       setFuture(g.hidden);
-      var t = g.hidden ? otterLi.querySelector(".menu__t") : g.querySelector(".menu__t");
+      var t = (g.hidden ? otterLi : g).querySelector("[data-menu-title]");
       if (t && t.__dither) { t.__dither.resize(); Dither.replay(t); }
     });
     function focusables() { return [].filter.call(m.querySelectorAll("a[href],button"), function (el) { return el.offsetParent !== null; }); }
@@ -321,7 +328,7 @@
       m.classList.add("is-open");
       requestAnimationFrame(function () { m.classList.add("is-shown"); });
       // rows flip in once the panel is mostly open, one after another
-      var rows = m.querySelectorAll(".menu__list > li:not([hidden]) .menu__t");
+      var rows = shown("[data-menu-title]");
       [].forEach.call(rows, function (t) { if (!REDUCED) t.style.visibility = "hidden"; });   // shown when its flip starts
       [].forEach.call(rows, function (t, i) {
         setTimeout(function () {
@@ -329,10 +336,11 @@
           t.__dither.resize(); Dither.replay(t);
         }, REDUCED ? 0 : 260 + i * 70);
       });
-      var strip = m.querySelector(".menu__label .strip"), bg = m.querySelector(".menu__bg");
+      // label strips replay, data streams start
+      var strips = m.querySelectorAll('[data-dither="glyph"]'), fields = m.querySelectorAll('[data-dither="field"]');
       setTimeout(function () {
-        if (strip && strip.__dither) { strip.__dither.resize(); Dither.replay(strip); }
-        if (bg && bg.__dither) { bg.__dither.resize(); bg.__dither.active = true; Dither.kick && Dither.kick(); }
+        [].forEach.call(strips, function (strip) { if (strip.__dither) { strip.__dither.resize(); Dither.replay(strip); } });
+        [].forEach.call(fields, function (bg) { if (bg.__dither) { bg.__dither.resize(); bg.__dither.active = true; Dither.kick && Dither.kick(); } });
       }, REDUCED ? 0 : 300);
       setTimeout(function () { var f = focusables(); (f[0] || btn).focus({ preventScroll: true }); }, REDUCED ? 0 : 350);
     }
@@ -365,7 +373,7 @@
   /* ---------- Link hovers.
      Top nav (data-navfx="frame"): four orange corner ticks open out from the centre around the word, the same
      motion as the section frames.
-     Menu rows: the title "decodes": letters scramble through random characters in orange, then lock in left ->
+     Menu rows (data-navfx="decode", title in [data-menu-title]): the title "decodes": letters scramble through random characters in orange, then lock in left ->
      right (~350 ms). Each letter keeps its own width, so the word never shifts. Works with the menu's flip reveal
      (it splits the text inside the reveal's wrapper).
      Mouse and keyboard focus only; reduced motion skips the scramble. ---------- */
@@ -407,11 +415,11 @@
       fr.innerHTML = "<i></i><i></i><i></i><i></i>"; a.appendChild(fr);
       hoverable(a, function () { a.classList.add("is-hot"); }, function () { a.classList.remove("is-hot"); });
     });
-    document.querySelectorAll(".menu__row").forEach(function (row) {
-      var t = row.querySelector(".menu__t"); if (!t) return;
+    document.querySelectorAll('[data-navfx="decode"]').forEach(function (row) {
+      var t = row.querySelector("[data-menu-title]") || row;
       // the menu's flip reveal wraps the title text in a span; decode inside it so the two don't fight
       var box = t.querySelector(":scope > span:not(canvas)") || t;
-      row.setAttribute("aria-label", (row.querySelector(".menu__t") || row).textContent.trim());
+      row.setAttribute("aria-label", t.textContent.trim());
       var d = decoder(box);
       hoverable(row, d.on, d.off);
     });
@@ -421,7 +429,7 @@
      Strip across the top, concave joints, centred tab with rounded bottom corners. Replaces the layered CSS mask
      (kept as the no-JS fallback), whose separately rounded layers could leave a hairline at a join. ---------- */
   function navShape() {
-    var bg = document.querySelector(".navbar__bg"); if (!bg) return;
+    var bg = document.querySelector("[data-nav-shape]"); if (!bg) return;
     function build() {
       var b = bg.getBoundingClientRect(); if (!b.width) return;
       var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
@@ -453,9 +461,11 @@
     });
   }
 
-  /* ---------- Hero centre line: hidden until the headline starts, then draws out from the centre ---------- */
+  /* ---------- Hero centre line ([data-line="from:#id"] on the hero; parts [data-line-rule], [data-line-xh]): hidden
+     until #id (the headline) starts, then draws out from the centre ---------- */
   function heroLine() {
-    var hero = document.getElementById("top"), h = document.getElementById("hero-h");
+    var hero = document.querySelector("[data-line]"), v = hero && hero.getAttribute("data-line") || "";
+    var h = v.indexOf("from:") === 0 && document.querySelector(v.slice(5));
     if (!hero || !h || REDUCED) return;
     hero.classList.add("line-wait");
     var show = function () { hero.classList.remove("line-wait"); };
@@ -515,11 +525,12 @@
     });
   }
 
-  /* ---------- Hero kicker: every 6-10 s (while on screen) an orange gradient slides through the letters of
-     "Fuel runs out…" (background-clip:text, 1.4 s, left -> right). Starts after the kicker's flip reveal.
+  /* ---------- Kicker shine ([data-shine]): every 6-10 s (while on screen) an orange gradient slides through the
+     letters (background-clip:text, 1.4 s, left -> right). Starts after the element's flip reveal.
      Skipped for reduced motion. ---------- */
-  function heroWipe() {
-    var k = document.getElementById("hero-kick"); if (!k || REDUCED) return;
+  function heroWipe() { document.querySelectorAll("[data-shine]").forEach(shine); }
+  function shine(k) {
+    if (REDUCED) return;
     var inView = true;
     function later() { setTimeout(run, 6000 + Math.random() * 4000); }
     function spans() {

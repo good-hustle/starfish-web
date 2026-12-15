@@ -45,7 +45,6 @@ docs/ATTRIBUTES.md   the attribute contract with the Webflow components
 
 ## Still to do before the build
 
-- Fixed IDs (`#intro`, `#hero-panel`, `#hero-kick`, `#menu`) become attributes.
 - Otter ASCII: move rendering to a Web Worker (OffscreenCanvas), or cut the grid.
 - Remove prototype-only helpers (`data-reload`, `data-menu-preview`).
 - Fix the phone "Proven in orbit" headline overflow.

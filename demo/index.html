@@ -153,34 +153,34 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .nav__menu span{height:1px;background:var(--ink)}
 @media (max-width:760px){.navbar__bg{display:none}.nav{width:calc(100% - 2rem);background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}.nav__links{display:none}}
 </style>
-<div class="navbar" data-nav><div class="navbar__bg" aria-hidden="true"></div>
+<div class="navbar" data-nav="from:#hero-panel"><div class="navbar__bg" aria-hidden="true" data-nav-shape></div>
 <nav class="nav" aria-label="Main">
   <a class="nav__logo" href="#top" aria-label="Starfish Space home: reload page" data-reload><img src="assets/logo-word.png" alt="Starfish Space"></a>
   <div class="nav__links"><a href="#otter" data-navfx="frame">Otter</a><a href="#technology" data-navfx="frame">Technology</a><a href="#missions" data-navfx="frame">Missions</a></div>
-  <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <button class="nav__menu" data-menu-toggle aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
 </nav></div>
 
 <!-- Menu overlay (site.js menu()): opens like the section frames, a centre line with grey crosshairs opening
      horizontally; items flip in; contact block fades in. Future state: ?vehicles swaps the Otter row for a
      Vehicles group that expands (data-menu-future). -->
-<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+<div class="menu" id="menu" data-menu role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu__panel">
     <i class="menu__v menu__v--l"></i><i class="menu__v menu__v--m"></i><i class="menu__v menu__v--r"></i>
     <div class="menu__label"><span>Menu</span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-trigger="manual" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="51" style="width:4.4375rem"></span></div>
     <ol class="menu__list">
       <li class="menu__group" data-menu-future hidden>
-        <button class="menu__row" type="button" aria-expanded="false" aria-controls="menu-vehicles"><span class="menu__i">01</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Vehicles</span><i class="menu__plus" aria-hidden="true"></i></button>
+        <button class="menu__row" data-navfx="decode" type="button" aria-expanded="false" aria-controls="menu-vehicles"><span class="menu__i" data-menu-num>01</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Vehicles</span><i class="menu__plus" aria-hidden="true"></i></button>
         <div class="menu__sub" id="menu-vehicles"><ul>
           <li><a href="#otter" data-menu-close><span class="menu__i">01.1</span>Otter<small>Servicing vehicle</small></a></li>
           <li class="is-soon"><span class="menu__i">01.2</span>Next vehicle<small>Coming soon</small></li>
         </ul></div>
       </li>
-      <li><a class="menu__row" href="#otter" data-menu-close><span class="menu__i">01</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Otter</span><i class="menu__go" aria-hidden="true"></i></a></li>
-      <li><a class="menu__row" href="#technology" data-menu-close><span class="menu__i">02</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Technology</span><i class="menu__go" aria-hidden="true"></i></a></li>
-      <li><a class="menu__row" href="#missions" data-menu-close><span class="menu__i">03</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Missions</span><i class="menu__go" aria-hidden="true"></i></a></li>
-      <li><a class="menu__row" href="#top" data-menu-close><span class="menu__i">04</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Company</span><i class="menu__go" aria-hidden="true"></i></a></li>
-      <li><a class="menu__row" href="#careers-h" data-menu-close><span class="menu__i">05</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Careers</span><i class="menu__go" aria-hidden="true"></i></a></li>
-      <li><a class="menu__row" href="#top" data-menu-close><span class="menu__i">06</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">News</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li data-menu-present><a class="menu__row" data-navfx="decode" href="#otter" data-menu-close><span class="menu__i" data-menu-num>01</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Otter</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" data-navfx="decode" href="#technology" data-menu-close><span class="menu__i" data-menu-num>02</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Technology</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" data-navfx="decode" href="#missions" data-menu-close><span class="menu__i" data-menu-num>03</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Missions</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" data-navfx="decode" href="#top" data-menu-close><span class="menu__i" data-menu-num>04</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Company</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" data-navfx="decode" href="#careers-h" data-menu-close><span class="menu__i" data-menu-num>05</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Careers</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" data-navfx="decode" href="#top" data-menu-close><span class="menu__i" data-menu-num>06</span><span class="menu__t" data-menu-title data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">News</span><i class="menu__go" aria-hidden="true"></i></a></li>
     </ol>
     <div class="menu__contact">
       <div><small>Contact</small><a href="mailto:hello@starfishspace.com">hello@starfishspace.com</a></div>
@@ -195,12 +195,12 @@ h1,h2,h3,p{margin:0;font-weight:400}
 </div>
 
 <!-- Fixed screen-corner crosshairs: stay put while the page scrolls beneath -->
-<i class="xh xh--fixed" style="left:var(--frame);top:3.75rem" aria-hidden="true"></i><i class="xh xh--fixed" style="left:calc(100% - var(--frame));top:3.75rem" aria-hidden="true"></i>
-<i class="xh xh--fixed" style="left:var(--frame);top:calc(100vh - 2.75rem)" aria-hidden="true"></i><i class="xh xh--fixed" style="left:calc(100% - var(--frame));top:calc(100vh - 2.75rem)" aria-hidden="true"></i>
+<i class="xh xh--fixed" data-intro-xh style="left:var(--frame);top:3.75rem" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh style="left:calc(100% - var(--frame));top:3.75rem" aria-hidden="true"></i>
+<i class="xh xh--fixed" data-intro-xh style="left:var(--frame);top:calc(100vh - 2.75rem)" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh style="left:calc(100% - var(--frame));top:calc(100vh - 2.75rem)" aria-hidden="true"></i>
 
 <!-- Intro: the corner crosshairs split from the centre, vertically then horizontally, opening a frame onto the page
      (site.js intro()). Everything outside the frame stays black until it has opened. -->
-<div class="intro" id="intro" aria-hidden="true"><div class="intro__frame"></div></div>
+<div class="intro" id="intro" data-intro aria-hidden="true"><div class="intro__frame" data-intro-frame></div></div>
 
 <!-- ============ Hero ============ -->
 <style>
@@ -239,12 +239,12 @@ h1,h2,h3,p{margin:0;font-weight:400}
   .hero__ctas{position:static;margin-top:1.5rem;flex-wrap:wrap}.hero__glyph,.hero .xh{display:none}
 }
 </style>
-<header class="sec hero" id="top">
+<header class="sec hero" id="top" data-line="from:#hero-h">
   <video class="hero__img" id="hero-video" src="assets/hero.mp4" muted loop playsinline preload="auto" data-autopause data-start="5.5" aria-hidden="true" disablepictureinpicture></video>
   <div class="hero__mask" id="hero-bg" aria-hidden="true" data-dither="reveal" data-style="fade" data-trigger="media:#hero-video" data-wait="#intro" data-color="#0d0d0d" data-cell="36" data-duration="1100"></div>
   <h1 class="hero__h dm" id="hero-h" data-dither="reveal" data-style="flip" data-trigger="from:#hero-bg" data-delay="550" data-cover="none" data-ink="#f4f2ef" data-dir="x">Go beyond<br>your limits<span class="hglyph" data-dither="glyph" data-trigger="under:#hero-h" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h1>
   <div class="hero__panel glass" id="hero-panel" data-open="from:#hero-h" data-open-delay="850">
-    <p class="hero__kick dm" id="hero-kick" data-dither="reveal" data-style="flip" data-trigger="from:#hero-panel" data-delay="300" data-duration="900" data-cover="none" data-ink="#f4f2ef" data-dir="x">Fuel runs out. Orbits drift. Missions change.</p>
+    <p class="hero__kick dm" id="hero-kick" data-shine data-dither="reveal" data-style="flip" data-trigger="from:#hero-panel" data-delay="300" data-duration="900" data-cover="none" data-ink="#f4f2ef" data-dir="x">Fuel runs out. Orbits drift. Missions change.</p>
     <p class="hero__p" data-dither-fade="450" data-fade-with="#hero-kick">Otter is a compact, autonomous spacecraft that finds, docks with, and services satellites already in space, including ones never built to be serviced.</p>
     <div class="hero__ctas" id="hero-ctas" data-dither="reveal" data-style="flip" data-content="media" data-trigger="from:#hero-kick" data-delay="750" data-cover="none" data-ink="#f4f2ef" data-cell="18" data-dir="x">
       <a data-dither-ink class="btn btn--dark btn--short" href="#otter"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#f4f2ef" data-cell="16"></span><span>Meet Otter</span><i class="arr"></i></a>
@@ -252,8 +252,8 @@ h1,h2,h3,p{margin:0;font-weight:400}
     </div>
   </div>
   <span class="hero__glyph" aria-hidden="true" data-dither="glyph" data-trigger="from:#hero-panel" data-delay="0" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef"></span>
-  <div class="rule hero__rule" style="bottom:var(--pb)"></div>
-  <i class="xh xh--line" style="left:var(--frame);top:calc(100% - var(--pb))"></i><i class="xh xh--line" style="left:calc(100% - var(--frame));top:calc(100% - var(--pb))"></i>
+  <div class="rule hero__rule" data-line-rule style="bottom:var(--pb)"></div>
+  <i class="xh xh--line" data-line-xh style="left:var(--frame);top:calc(100% - var(--pb))"></i><i class="xh xh--line" data-line-xh style="left:calc(100% - var(--frame));top:calc(100% - var(--pb))"></i>
   <div class="scrollcue" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 </header>
 
@@ -366,7 +366,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
     <div class="caps__clip" data-clip="2" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-dso.jpg" src="assets/cap-dso.mp4"></video></div>
   </div>
   <p class="caps__ph" aria-hidden="true">Placeholder footage</p>
-  <div class="card" data-open>
+  <div class="card" data-open data-hold>
     <div class="card__in glass"></div>
     <i class="xh xh--sm xh--top" style="left:.5625rem;top:.5625rem"></i><i class="xh xh--sm xh--top" style="left:calc(100% - .5625rem);top:.5625rem"></i>
     <i class="xh xh--sm xh--bot" style="left:.5625rem;top:calc(100% - .5625rem)"></i><i class="xh xh--sm xh--bot" style="left:calc(100% - .5625rem);top:calc(100% - .5625rem)"></i>
@@ -377,9 +377,9 @@ h1,h2,h3,p{margin:0;font-weight:400}
       <button class="tag" data-tag="2" data-a="-.02" data-phase="260">Dynamic Space Operation</button>
     </div>
     <div class="card__index">
-      <button data-tag="0" aria-label="01 Life extension"><span>01</span></button>
-      <button data-tag="1" aria-label="02 Disposal"><span>02</span></button>
-      <button data-tag="2" aria-label="03 Dynamic space operation"><span>03</span></button>
+      <button data-progress data-tag="0" aria-label="01 Life extension"><span>01</span></button>
+      <button data-progress data-tag="1" aria-label="02 Disposal"><span>02</span></button>
+      <button data-progress data-tag="2" aria-label="03 Dynamic space operation"><span>03</span></button>
     </div>
     <div class="slides" aria-live="polite">
       <div class="slide" data-slide><p class="slide__n">01</p><h3>Life extension</h3><p>Otter docks and takes over station-keeping, adding years to a satellite that's running low on fuel.</p></div>
