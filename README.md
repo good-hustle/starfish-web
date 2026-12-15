@@ -7,19 +7,19 @@ Effects and page behaviours for the Starfish Space Webflow site: the dither engi
 Site settings → Custom code → **Footer code** (once, site-wide):
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.1.0/dist/starfish.core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.2.0/dist/starfish.core.min.js" defer></script>
 ```
 
 And in **Head code**, before anything renders (the behaviour styles, and the classes that hold the nav and hero for the intro):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.1.0/dist/starfish.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.2.0/dist/starfish.min.css">
 <script>document.documentElement.classList.add("nav-wait","intro-pending")</script>
 ```
 
 That's all. `starfish.min.css` carries every state the scripts set (`.is-open`, `.is-on`, `html.intro-*`, …), the section-frame curtain, the menu and card openings and the elements the scripts create, so Webflow classes only need layout. Keep the stylesheet in the head, not the footer: the intro classes must apply before the first paint. The core (17 KB gzip) loads `fx-globe`, `fx-tess`, `fx-earth` and `fx-otter-ascii` from the same folder only on pages that contain their markup. Everything is configured with data attributes: see [docs/ATTRIBUTES.md](docs/ATTRIBUTES.md).
 
-Always pin a version tag (`@v0.1.0`), never `@main`, so a push can't change the live site. To release: bump `version` in package.json, `npm run build`, commit `dist/`, tag `vX.Y.Z`, push the tag, then update the tag in Webflow and publish.
+Always pin a version tag (`@v0.2.0`), never `@main`, so a push can't change the live site. To release: bump `version` in package.json, `npm run build`, commit `dist/`, tag `vX.Y.Z`, push the tag, then update the tag in Webflow and publish.
 
 ## Develop
 
