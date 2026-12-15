@@ -10,13 +10,14 @@ Site settings → Custom code → **Footer code** (once, site-wide):
 <script src="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.1.0/dist/starfish.core.min.js" defer></script>
 ```
 
-And in **Head code**, before anything renders (holds the nav and hero for the intro):
+And in **Head code**, before anything renders (the behaviour styles, and the classes that hold the nav and hero for the intro):
 
 ```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.1.0/dist/starfish.min.css">
 <script>document.documentElement.classList.add("nav-wait","intro-pending")</script>
 ```
 
-That's all. The core (17 KB gzip) loads `fx-globe`, `fx-tess`, `fx-earth` and `fx-otter-ascii` from the same folder only on pages that contain their markup. Everything is configured with data attributes: see [docs/ATTRIBUTES.md](docs/ATTRIBUTES.md).
+That's all. `starfish.min.css` carries every state the scripts set (`.is-open`, `.is-on`, `html.intro-*`, …), the section-frame curtain, the menu and card openings and the elements the scripts create, so Webflow classes only need layout. Keep the stylesheet in the head, not the footer: the intro classes must apply before the first paint. The core (17 KB gzip) loads `fx-globe`, `fx-tess`, `fx-earth` and `fx-otter-ascii` from the same folder only on pages that contain their markup. Everything is configured with data attributes: see [docs/ATTRIBUTES.md](docs/ATTRIBUTES.md).
 
 Always pin a version tag (`@v0.1.0`), never `@main`, so a push can't change the live site. To release: bump `version` in package.json, `npm run build`, commit `dist/`, tag `vX.Y.Z`, push the tag, then update the tag in Webflow and publish.
 
@@ -24,7 +25,7 @@ Always pin a version tag (`@v0.1.0`), never `@main`, so a push can't change the 
 
 ```sh
 npm install
-npm run build      # dist/*.min.js, prints sizes
+npm run build      # dist/*.min.js + dist/starfish.min.css, prints sizes
 npm run demo       # serves the homepage prototype running on dist/
 ```
 
@@ -38,12 +39,12 @@ src/dither.js        the dither / pixel-glyph engine
 src/site.js          intro, section frames, nav, menu, carousel, link hovers, …
 src/loader.js        loads the heavy effects on demand
 src/fx/*.js          globe, tessellation, ASCII Earth, Otter ASCII
+src/starfish.css     behaviour styles (states, curtains, generated elements)
 docs/ATTRIBUTES.md   the attribute contract with the Webflow components
 ```
 
 ## Still to do before the build
 
-- Behaviour CSS (states like `.is-open`, `.is-on`, the section-frame curtain, intro classes, menu, kicker shine) still lives in the prototype's page styles. Move it into `dist/starfish.css` so Webflow only carries layout.
 - Fixed IDs (`#intro`, `#hero-panel`, `#hero-kick`, `#menu`) become attributes.
 - Otter ASCII: move rendering to a Web Worker (OffscreenCanvas), or cut the grid.
 - Remove prototype-only helpers (`data-reload`, `data-menu-preview`).

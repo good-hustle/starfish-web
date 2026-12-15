@@ -23,6 +23,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media (max-width:760px){html{font-size:16px}:root{--frame:1rem}}
 </style>
+<link rel="stylesheet" href="../dist/starfish.min.css">
 </head>
 <body>
 
@@ -56,19 +57,10 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .btn .tri{background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%)}
 .btn .arr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%23ff7900' stroke-width='1.6'%3E%3Cpath d='M1 12 12 1M3 1h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
 .btn span,.btn i{position:relative;z-index:1}
-/* Hover = dither wipe (js/dither.js adds .is-hovered); label swaps colour just after the band passes */
-.btn .btn__fx{position:absolute;inset:0;z-index:0}
-.btn.is-hovered{color:var(--ink);transition:color .1s .12s}.btn.is-hovered .tri{transition:background .1s .12s}
-.btn--dark.is-hovered{color:#0d0d0d}.btn--dark.is-hovered .tri{background:#0d0d0d}.btn--dark.is-hovered .arr{filter:brightness(0)}
-.btn.is-hovered .arr{transform:translate(2px,-2px)}
 .btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 /* Glass panel */
 .glass{background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}
-/* Plain fade for blocks that are neither text nor media (stat counters) */
-[data-reveal]{opacity:0;transition:opacity .7s ease}
-[data-reveal].is-in{opacity:1}
 /* Dither effects (js/dither.js). Headlines get room for descenders under the mask. */
-.dm{padding-top:.14em;padding-bottom:.14em;margin-top:-.14em;margin-bottom:-.14em}
 .hglyph{display:inline-block;width:1.5625rem;height:1.5625rem;margin-left:.6rem;vertical-align:-.05em}
 </style>
 
@@ -78,18 +70,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 <style>
 /* ---------- Menu overlay ---------- */
 .menu{position:fixed;inset:0;z-index:44;--ease:cubic-bezier(.75,0,.2,1)}   /* below the fixed crosshairs (45) and nav (50) */
-.menu[hidden]{display:none}
-.menu__panel{position:absolute;inset:0;background:#0d0d0d;clip-path:inset(0 50% 0 50%);transition:clip-path .55s var(--ease)}
-.menu.is-open .menu__panel{clip-path:inset(0 0 0 0)}
-.menu__frame{position:absolute;top:3.75rem;bottom:2.75rem;left:50%;right:50%;border-left:1px solid rgba(190,190,190,.55);border-right:1px solid rgba(190,190,190,.55);pointer-events:none;
-  transition:left .55s var(--ease),right .55s var(--ease),border-color .35s ease .45s,opacity .2s}
-.menu.is-open .menu__frame{left:var(--frame);right:var(--frame);border-color:transparent}
-.menu__frame .xh{background:#8a8a8a;-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat;transition:opacity .35s ease .45s}
-.menu__frame .xh:nth-child(1){left:0;top:0}.menu__frame .xh:nth-child(2){left:100%;top:0}.menu__frame .xh:nth-child(3){left:0;top:100%}.menu__frame .xh:nth-child(4){left:100%;top:100%}
-.menu.is-open .menu__frame .xh{opacity:0}
-.menu.is-closing .menu__frame{transition:left .45s var(--ease),right .45s var(--ease)}
-.menu.is-closing .menu__frame,.menu.is-closing .menu__frame .xh{border-color:rgba(190,190,190,.55);opacity:1;transition-delay:0s}
-.menu.is-closing .menu__panel{transition:clip-path .45s var(--ease)}
+.menu__panel{position:absolute;inset:0;background:#0d0d0d}
 /* grid: frame lines + centre line, like the page */
 .menu__v{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
 .menu__v--l{left:var(--frame)}.menu__v--r{right:var(--frame)}.menu__v--m{left:50%}
@@ -110,10 +91,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .menu__plus{opacity:1;position:relative}
 .menu__plus::before,.menu__plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--orange);transition:transform .35s var(--ease)}
 .menu__plus::after{transform:rotate(90deg)}
-.menu__group.is-expanded .menu__plus::after{transform:rotate(0)}
-.menu__sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
-.menu__group.is-expanded .menu__sub{grid-template-rows:1fr}
-.menu__sub>ul{overflow:hidden;margin:0;padding:0;list-style:none}
+.menu__sub>ul{margin:0;padding:0;list-style:none}
 .menu__sub li{display:flex;align-items:baseline;border-top:1px solid var(--line)}
 .menu__sub a,.menu__sub li.is-soon{display:flex;align-items:baseline;gap:1.75rem;width:100%;padding:.8rem 2rem .8rem .6875rem;font:300 1.625rem/1.1 var(--sans)}
 .menu__sub small{margin-left:auto;font:400 .8125rem/1 var(--mono);color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
@@ -121,8 +99,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .menu__sub li.is-soon{color:var(--grey)}
 .menu__sub .menu__i{margin-top:.35rem}
 /* contact */
-.menu__contact{position:absolute;left:calc(50% + 3.1875rem);top:10.5rem;display:grid;gap:2.25rem;opacity:0;transition:opacity .6s ease}
-.menu.is-shown .menu__contact{opacity:1;transition-delay:.45s}
+.menu__contact{position:absolute;left:calc(50% + 3.1875rem);top:10.5rem;display:grid;gap:2.25rem}
 .menu__contact small{display:block;margin-bottom:.6rem;font:400 1rem/1.095 var(--mono);color:var(--grey)}
 .menu__contact a{font:300 1.75rem/1.15 var(--sans)}
 .menu__contact a::after{content:" \2197";font-size:.7em;color:var(--orange)}
@@ -134,12 +111,6 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .menu__contact{z-index:1}
 .menu__preview{justify-self:start;margin-top:.5rem;padding:.45rem .7rem;background:none;border:1px dashed rgba(127,127,127,.6);color:var(--grey);font:400 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
 .menu__preview:hover,.menu__preview[aria-pressed="true"]{color:var(--orange);border-color:var(--orange)}
-/* nav while open: menu icon becomes a close icon */
-.nav__menu span{transition:transform .35s var(--ease,cubic-bezier(.75,0,.2,1)),opacity .2s}
-.nav__menu[aria-expanded="true"] span:nth-child(1){transform:translateY(calc(.5rem - .5px)) rotate(45deg)}
-.nav__menu[aria-expanded="true"] span:nth-child(2){opacity:0}
-.nav__menu[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-.5rem + .5px)) rotate(-45deg)}
-html.menu-open{overflow:hidden}
 @media (max-width:760px){
   .menu__bg{left:0}
   .menu__v--m{display:none}
@@ -149,7 +120,6 @@ html.menu-open{overflow:hidden}
   .menu__contact{position:absolute;left:1.5rem;right:1.5rem;top:auto;bottom:2.5rem;gap:1.25rem}
   .menu__contact a{font-size:1.25rem}
 }
-@media (prefers-reduced-motion:reduce){.menu__panel,.menu__frame,.menu__contact{transition:none!important}}
 /* Nav = ONE glass shape: a thin full-width strip with the centred tab hanging from it, joined by concave curves.
    A single element carries the glass (one blur, one tint, no seams); its outline is cut by mask layers that add up:
    strip · tab body · tab bottom between the corners · 2 rounded bottom corners · 2 concave joints.
@@ -179,17 +149,6 @@ html.menu-open{overflow:hidden}
 .nav__logo img{height:1.35rem;width:auto}
 .nav__links{display:flex;gap:2.2rem;margin-left:auto;margin-right:3.4rem;font-size:1rem}
 .nav__links a{position:relative}
-/* Link hovers (site.js navFx): top nav = corner frame; menu rows = decode */
-.nav__links a[data-navfx]{display:inline-block}
-/* decode: letters scramble in orange, then lock left -> right; each letter keeps its own width */
-.nfx-c{display:inline-block;text-align:center;overflow:hidden;vertical-align:top}
-.nfx-c.is-run{color:var(--orange)}
-/* frame: four corner ticks open out from the centre */
-.nfx-fr{position:absolute;left:50%;right:50%;top:-.3rem;bottom:-.3rem;pointer-events:none;transition:left .32s cubic-bezier(.75,0,.2,1),right .32s cubic-bezier(.75,0,.2,1),opacity .2s;opacity:0}
-.nfx-fr i{position:absolute;width:5px;height:5px;border:0 solid var(--orange)}
-.nfx-fr i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.nfx-fr i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
-.nfx-fr i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.nfx-fr i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
-a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
 .nav__menu{width:1.875rem;height:1rem;display:grid;align-content:space-between;background:none;border:0;padding:0;cursor:pointer}
 .nav__menu span{height:1px;background:var(--ink)}
 @media (max-width:760px){.navbar__bg{display:none}.nav{width:calc(100% - 2rem);background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}.nav__links{display:none}}
@@ -241,34 +200,6 @@ a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
 
 <!-- Intro: the corner crosshairs split from the centre, vertically then horizontally, opening a frame onto the page
      (site.js intro()). Everything outside the frame stays black until it has opened. -->
-<style>
-.intro{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;--ease:cubic-bezier(.75,0,.2,1)}
-html.intro-pending .intro,html.intro-on .intro{display:block}   /* only when the intro script runs */
-/* Section frames (site.js sectionFrames): below the hero, each [data-frame] section opens horizontally from a
-   centred vertical line before its content plays. The box's huge shadow is the curtain; .sframe clips it to the
-   section. Crosshairs ride the box corners. */
-.sframe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
-.sframe__box{position:absolute;left:50%;right:50%;top:0;height:100%;border:1px solid transparent;box-shadow:0 0 0 200vmax #0d0d0d;
-  transition:left .6s cubic-bezier(.75,0,.2,1),right .6s cubic-bezier(.75,0,.2,1),box-shadow .4s ease,border-color .4s ease}
-.sframe.is-armed .sframe__box{border-color:rgba(190,190,190,.55)}
-.sframe.is-open .sframe__box{left:var(--frame);right:var(--frame)}
-.sframe.is-done .sframe__box{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
-.sframe .xh{opacity:0;transition:opacity .15s ease;background:#8a8a8a;-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}   /* grey set, separate from the fixed orange ones */
-.sframe .xh:nth-child(1){left:0;top:0}.sframe .xh:nth-child(2){left:100%;top:0}.sframe .xh:nth-child(3){left:0;top:100%}.sframe .xh:nth-child(4){left:100%;top:100%}
-.sframe.is-armed .xh{opacity:1}
-.sframe.is-done .xh{opacity:0;transition:opacity .4s ease}
-html.intro-pending .xh--fixed{opacity:0}
-.intro__frame{position:absolute;top:50%;bottom:50%;left:50%;right:50%;border:1px solid rgba(190,190,190,.55);box-shadow:0 0 0 200vmax #000;
-  transition:top .65s var(--ease),bottom .65s var(--ease),left .75s var(--ease),right .75s var(--ease),box-shadow .55s ease,border-color .55s ease}
-.intro.is-v .intro__frame{top:3.75rem;bottom:2.75rem}
-.intro.is-h .intro__frame{left:var(--frame);right:var(--frame)}
-.intro.is-done .intro__frame{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
-html.intro-on .xh--fixed{z-index:61;opacity:0;transition:opacity .25s ease}   /* position follows the frame's corners (site.js) */
-html.intro-on.intro-shown .xh--fixed{opacity:1}
-/* nav waits above the screen until the hero sequence has finished */
-.navbar{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-html.nav-wait .navbar{transform:translateY(-110%)}
-</style>
 <div class="intro" id="intro" aria-hidden="true"><div class="intro__frame"></div></div>
 
 <!-- ============ Hero ============ -->
@@ -280,20 +211,9 @@ html.nav-wait .navbar{transform:translateY(-110%)}
 .hero__h{position:absolute;left:3.875rem;bottom:2.75rem;font:400 5.25rem/.96 var(--sans);letter-spacing:-.02em;z-index:3}
 .hero__panel{position:absolute;left:50%;right:0;height:var(--pb);bottom:0;z-index:2;padding:2.5625rem 3.1875rem 0 2.6875rem}
 .hero__mask{position:absolute;inset:0;z-index:1;pointer-events:none}
-/* panel opens downward from the grid line ([data-open] in site.js) */
-.hero__panel[data-open]{clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
-.hero__panel[data-open].is-open{clip-path:inset(0 0 0 0)}
 .hero__kick{font:300 1.125rem/1.3 var(--mono);max-width:39rem}
-/* periodic orange shine through the kicker's letters (site.js heroWipe) */
-.hero__kick .kick-shine{background:linear-gradient(90deg,var(--kc) 0 36%,#ff7900 46% 54%,var(--kc) 64% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kickShine 1.4s cubic-bezier(.45,0,.25,1) forwards}
-@keyframes kickShine{from{background-position:100% 0}to{background-position:0 0}}
 .hero__p{font:300 1.5rem/1.35 var(--sans);margin-top:1.75rem;max-width:39rem}
 .hero__ctas{display:flex;gap:1.5625rem;position:absolute;left:2.6875rem;bottom:2.75rem}
-/* centre grid line draws out from the glyph when the headline starts (site.js heroLine), the panel then opens from it */
-.hero__rule{transition:transform .8s cubic-bezier(.65,0,.25,1)}
-.hero>.xh--line{transition:opacity .4s ease .55s}
-.hero.line-wait .hero__rule{transform:scaleX(0)}
-.hero.line-wait>.xh--line{opacity:0;transition:none}
 /* between phone and full layouts the type stops shrinking while the panel narrows: the panel grows taller so the copy clears the buttons */
 @media (min-width:761px) and (max-width:990px){.hero{--pb:max(22rem,calc(22rem + (990px - 100vw) * .2))}.hero__panel{padding-right:2rem}}
 /* same range: type has stopped shrinking (11px rem floor) while the window keeps narrowing, so blocks placed for the
@@ -403,50 +323,29 @@ html.nav-wait .navbar{transform:translateY(-110%)}
 .caps__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* one clip per capability: the active clip sits on top; a new one wipes in over the last with the no-cover flip (site.js carousel) */
 .caps__stage{position:absolute;inset:0;overflow:hidden;background:#0d0d0d}
-.caps__clip{position:absolute;inset:0;visibility:hidden}
-.caps__clip.is-prev{visibility:visible;z-index:1}.caps__clip.is-on{visibility:visible;z-index:2}
+.caps__clip{position:absolute;inset:0}
 .caps__stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(13,13,13,.82) 0,rgba(13,13,13,.6) 28rem,rgba(13,13,13,0) 44rem)}
-.slide{transition:opacity .3s,transform .3s}.slide.is-active{transition:opacity .6s .25s,transform .6s .25s}
 .caps__clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
 .caps__ph{position:absolute;right:calc(var(--frame,1.5rem) + .75rem);bottom:1.25rem;z-index:3;margin:0;font:400 .75rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,242,239,.55);border:1px solid rgba(244,242,239,.3);padding:.3rem .5rem}
 /* index: one segment per capability; the bar fills while its clip plays (--p, 0..1) */
-.card__index{position:absolute;left:2.25rem;right:2.25rem;top:27.75rem;display:flex;gap:2rem;opacity:0;transform:translateY(.75rem);transition:opacity .7s .9s,transform .9s .9s cubic-bezier(.2,.7,.2,1)}
-.card.is-open>.card__index{opacity:1;transform:none}
+.card__index{position:absolute;left:2.25rem;right:2.25rem;top:27.75rem;display:flex;gap:2rem}
 .card__index button{flex:none;display:flex;align-items:center;gap:.625rem;background:none;border:0;padding:.5rem 0;min-height:44px;cursor:pointer;font:400 1rem/1 var(--mono);color:var(--mute);transition:color .3s}
-.card__index button:hover,.card__index button.is-active{color:var(--orange)}
-.card__index button:not(.is-active){display:none}
+.card__index button:hover{color:var(--orange)}
 .card .slides{top:31rem}
 @media (max-width:990px){.card__index button{min-height:2.75rem}}
 @media (max-width:760px){.caps .card{--ch:50rem}.card__index button{min-height:44px}}
 .card .slide .slide__n{display:none}
 
-.orbit .tag{transition:background .3s,color .3s,border-color .3s,opacity .3s}
 .card{position:absolute;left:1.4375rem;top:2.75rem;width:31.25rem;--ch:47.125rem;height:var(--ch);z-index:3;--ease:cubic-bezier(.75,0,.2,1)}
-/* Open on view: glass panel unrolls downward from its top edge; bottom crosshairs ride the opening edge; content fades in after */
-.card .card__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
-.card .xh--bot{transform:translateY(calc(1.125rem - var(--ch)));transition:transform 1.2s var(--ease)}
-.card .xh--top{opacity:0;transition:opacity .4s}
-.card>.orbit,.card>.slides,.card>.card__nav,.card>.card__strip{opacity:0;transform:translateY(.75rem);transition:opacity .7s .85s,transform .9s .85s cubic-bezier(.2,.7,.2,1)}
-.card>.slides{transition-delay:1s}.card>.card__nav{transition-delay:1.15s}
-.card.is-open .card__in{clip-path:inset(0)}
-.card.is-open .xh--bot{transform:none}
-.card.is-open .xh--top{opacity:1}
-.card.is-open>.orbit,.card.is-open>.slides,.card.is-open>.card__nav,.card.is-open>.card__strip{opacity:1;transform:none}
 .card__in{position:absolute;inset:.5625rem;border:1px solid rgba(127,127,127,.5)}
 .card .xh--sm{z-index:4;background:var(--ink);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
 .orbit{position:absolute;left:6rem;top:5.25rem;width:18.9375rem;height:21.6875rem}
 /* globe: canvas rings + labels riding points on them (js/fx-globe.js) */
 .orbit .tag{left:0;top:0;z-index:2;will-change:transform;font-size:.9375rem;line-height:1.3;padding:.25rem .5625rem;letter-spacing:.04em;text-transform:uppercase}
-/* first appearance: thin line, then the box opens from its centre (fx-globe.js) */
-.orbit .tag--pre{clip-path:inset(0 50% 0 50%)}
-.orbit .tag--in{animation:tagIn .6s linear both}
-@keyframes tagIn{0%{clip-path:inset(0 50% 0 50%)}8%{clip-path:inset(0 calc(50% - 1px) 0 calc(50% - 1px))}35%{clip-path:inset(0 calc(50% - 1px) 0 calc(50% - 1px));animation-timing-function:cubic-bezier(.3,0,.2,1)}100%{clip-path:inset(0 0 0 0)}}
 
 .tag{position:absolute;padding:.25rem .625rem;font:400 1.125rem/1.44 var(--mono);white-space:nowrap;background:var(--ink);color:#272727;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
-.tag.is-active{background:#000;color:var(--orange);border-color:var(--orange)}
 .slides{position:absolute;left:2.25rem;right:2.25rem;top:29.125rem}
-.slide{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(.75rem);transition:opacity .6s,transform .6s;pointer-events:none}
-.slide.is-active{opacity:1;transform:none;pointer-events:auto}
+.slide{position:absolute;inset:0 0 auto}
 .slide .slide__n{font:400 1.125rem/1.44 var(--mono);color:var(--orange);margin:0}
 .slide h3{font:400 2rem/1.35 var(--sans);margin-top:.1rem}
 .slide p{font:300 1.125rem/1.44 var(--sans);color:var(--mute);max-width:26.5rem;margin-top:.4rem}
@@ -535,11 +434,6 @@ html.nav-wait .navbar{transform:translateY(-110%)}
 .mrow{display:grid;grid-template-columns:1fr 10.5rem;padding:1.2rem 0 1.1rem 1.9rem;border-bottom:1px solid var(--line)}
 .mrow small{display:block;font:400 1rem/1.44 var(--mono);color:var(--dim)}
 .mrow strong{display:block;font:500 1.75rem/1.44 var(--sans);margin-top:.2rem}
-/* split-flap mission names (site.js flapboards): each letter cycles random characters, then lands */
-.fb-w{white-space:nowrap}
-.fb-c{position:relative;display:inline-block}
-.fb-c.is-run{color:transparent}
-.fb-c.is-run::after{content:attr(data-g);position:absolute;left:-.2em;right:-.2em;top:0;text-align:center;color:var(--ink)}
 .pill{display:inline-block;margin-top:.45rem;padding:.25rem .625rem;border-radius:4px;font:500 1rem/1.44 var(--mono);letter-spacing:.1em;background:#442000;color:var(--orange)}
 .pill--live{background:#003743;color:var(--cyan)}
 .pill--live::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--cyan);margin-right:.5rem;vertical-align:.1em;animation:blink 1.6s infinite}
@@ -605,15 +499,6 @@ html.nav-wait .navbar{transform:translateY(-110%)}
 .vision .label{top:.875rem;color:#d9d9d9}
 .vision__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
 .vcard{position:absolute;right:3.875rem;top:2.875rem;width:30.125rem;--ch:38.66rem;height:var(--ch);z-index:3;--ease:cubic-bezier(.75,0,.2,1)}
-/* Open on view, like the capabilities card: glass unrolls downward, bottom crosshairs ride the edge, content fades in after */
-.vcard .vcard__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
-.vcard .xh--bot{transform:translateY(calc(0px - var(--ch)));transition:transform 1.2s var(--ease)}
-.vcard .xh--top{opacity:0;transition:opacity .4s}
-.vcard>.vcard__body{opacity:0;transform:translateY(.75rem);transition:opacity .7s .85s,transform .9s .85s cubic-bezier(.2,.7,.2,1)}
-.vcard.is-open .vcard__in{clip-path:inset(0)}
-.vcard.is-open .xh--bot{transform:none}
-.vcard.is-open .xh--top{opacity:1}
-.vcard.is-open>.vcard__body{opacity:1;transform:none}
 .vcard__in{position:absolute;inset:0;border:1px solid rgba(127,127,127,.5)}
 .vcard__body{position:relative;padding:2.3rem 2.1rem;height:100%}
 .vcard small{display:block;font:300 1.125rem/1.34 var(--mono);max-width:22rem}
