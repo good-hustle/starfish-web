@@ -7,13 +7,13 @@ Effects and page behaviours for the Starfish Space Webflow site: the dither engi
 Site settings → Custom code → **Footer code** (once, site-wide):
 
 ```html
-<script src="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.2.0/dist/starfish.core.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/gh/good-hustle/starfish-web@v0.2.0/dist/starfish.core.min.js" defer></script>
 ```
 
 And in **Head code**, before anything renders (the behaviour styles, and the classes that hold the nav and hero for the intro):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/<org>/starfish-web@v0.2.0/dist/starfish.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/good-hustle/starfish-web@v0.2.0/dist/starfish.min.css">
 <script>document.documentElement.classList.add("nav-wait","intro-pending")</script>
 ```
 
