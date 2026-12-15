@@ -44,7 +44,3 @@ src/starfish.css     behaviour styles (states, curtains, generated elements)
 docs/ATTRIBUTES.md   the attribute contract with the Webflow components
 demo/demo.js         demo-only helpers (logo reload, future-nav preview switch), not in the package
 ```
-
-## Still to do before the build
-
-- Fix the phone "Proven in orbit" headline overflow.

@@ -140,7 +140,10 @@
     var cv = this.canvas = document.createElement("canvas");
     cv.setAttribute("aria-hidden", "true");
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block;" + (this.mode === "reveal" ? "z-index:20;" : "");
-    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    // the canvas needs a positioned host. A static host becomes relative with its offsets cleared, so it stays exactly where
+    // static layout put it (a static element ignores left/top, e.g. one that is absolute at desktop and static on phones;
+    // relative would apply those offsets and shift it)
+    if (getComputedStyle(el).position === "static") { var es = el.style; es.position = "relative"; es.top = es.right = es.bottom = es.left = "auto"; }
     if (this.mode === "hover" || this.mode === "field") el.insertBefore(cv, el.firstChild); else el.appendChild(cv);
     this.ctx = cv.getContext("2d");
 
