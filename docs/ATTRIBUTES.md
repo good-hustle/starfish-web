@@ -121,9 +121,7 @@ Defaults in **bold** are the locked settings (see the effects spec in the Starfi
 | `data-shine` | text | Every 6–10 s an orange gradient slides through the letters, after its reveal. |
 | `data-menu` | overlay | The menu. Opened by `[data-menu-toggle]` (gets `aria-expanded`). Parts: `[data-menu-title]` (row titles, flip in one by one), `[data-menu-num]` (row numbers, renumbered), glyph strips replay, field streams start. Layout parts by class: `.menu__panel`, `.menu__frame` (4 `.xh`), `.menu__contact`, `.menu__sub`, `.menu__plus`. |
 | `data-menu-close` | link in menu | Closes the menu, then scrolls to the link's target. |
-| `data-menu-future` | menu group | Future-state "Vehicles" group (hidden at launch; on with `?vehicles`). Replaces the item marked `data-menu-present`. |
-| `data-menu-preview` | button | **Prototype only.** Remove for the build. |
-| `data-reload` | button | **Prototype only.** Remove for the build. |
+| `data-menu-future` | menu group | Future-state "Vehicles" group (hidden at launch; on with `?vehicles`). Replaces the item marked `data-menu-present`. A script can switch it with `menu.dispatchEvent(new CustomEvent("menu:future", {detail: true}))` on `[data-menu]` (the demo's preview switch does this). |
 
 ---
 

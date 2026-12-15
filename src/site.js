@@ -290,11 +290,12 @@
      (like the section frames), the rows flip in one after another, the contact block fades in, a quiet data
      stream runs in the bottom-left corner. Closes with the close icon, Escape, picking a row, or a click on the
      backdrop lines. Focus moves into the menu and is kept there while open; it returns to the menu icon.
-     Future state: ?vehicles shows "Vehicles" as an expandable group in place of the Otter row. ---------- */
+     Future state: ?vehicles shows "Vehicles" as an expandable group in place of the Otter row; a script can switch it
+     with a "menu:future" event on [data-menu] (detail: true / false). ---------- */
   function menu() {
     var m = document.querySelector("[data-menu]"), btn = document.querySelector("[data-menu-toggle]"); if (!m || !btn) return;
     var root = document.documentElement, open = false, busy = 0;
-    // future state: "Vehicles" group in place of the Otter row. On with ?vehicles, or the prototype-only switch in the menu.
+    // future state: "Vehicles" group in place of the Otter row. On with ?vehicles, or a "menu:future" event.
     var g = m.querySelector("[data-menu-future]"), otterLi = m.querySelector("[data-menu-present]");
     g && g.querySelector("button").addEventListener("click", function () {
       var on = g.classList.toggle("is-expanded"); this.setAttribute("aria-expanded", on);
@@ -308,14 +309,13 @@
       if (!g) { renumber(); return; }
       g.hidden = !on; if (otterLi) otterLi.hidden = on;
       if (!on) { g.classList.remove("is-expanded"); g.querySelector("button").setAttribute("aria-expanded", "false"); }
-      var sw = m.querySelector("[data-menu-preview]"); if (sw) { sw.setAttribute("aria-pressed", on); sw.textContent = on ? "Preview: future nav (on)" : "Preview: future nav"; }
       renumber();
     }
     setFuture(/[?&]vehicles\b/.test(location.search));
-    var sw = m.querySelector("[data-menu-preview]");
-    sw && sw.addEventListener("click", function () {
-      setFuture(g.hidden);
-      var t = (g.hidden ? otterLi : g).querySelector("[data-menu-title]");
+    m.addEventListener("menu:future", function (e) {
+      if (!g) return;
+      setFuture(!!e.detail);
+      var row = g.hidden ? otterLi : g, t = row && row.querySelector("[data-menu-title]");
       if (t && t.__dither) { t.__dither.resize(); Dither.replay(t); }
     });
     function focusables() { return [].filter.call(m.querySelectorAll("a[href],button"), function (el) { return el.offsetParent !== null; }); }
@@ -449,18 +449,6 @@
     if (window.ResizeObserver) new ResizeObserver(build).observe(bg); else addEventListener("resize", build);
   }
 
-  /* ---------- Prototype helper: [data-reload] restarts the page from the top so load effects replay ---------- */
-  function reloader() {
-    document.querySelectorAll("[data-reload]").forEach(function (el) {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        try { history.scrollRestoration = "manual"; } catch (_) {}
-        window.scrollTo(0, 0);
-        location.reload();
-      });
-    });
-  }
-
   /* ---------- Hero centre line ([data-line="from:#id"] on the hero; parts [data-line-rule], [data-line-xh]): hidden
      until #id (the headline) starts, then draws out from the centre ---------- */
   function heroLine() {
@@ -551,7 +539,7 @@
   }
 
   function init() {
-    heroWipe(); sectionFrames(); flapboards(); heroLine(); navShape(); navFx(); intro(); menu(); reveals(); opens(); reloader(); videos();
+    heroWipe(); sectionFrames(); flapboards(); heroLine(); navShape(); navFx(); intro(); menu(); reveals(); opens(); videos();
     document.querySelectorAll("[data-carousel]").forEach(carousel);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

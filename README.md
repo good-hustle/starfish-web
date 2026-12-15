@@ -42,9 +42,9 @@ src/fx/*.js          globe, tessellation, ASCII Earth, Otter ASCII
                      (otter-render.js draws, otter-worker.js runs it in a Web Worker, otter-ascii.js measures the page)
 src/starfish.css     behaviour styles (states, curtains, generated elements)
 docs/ATTRIBUTES.md   the attribute contract with the Webflow components
+demo/demo.js         demo-only helpers (logo reload, future-nav preview switch), not in the package
 ```
 
 ## Still to do before the build
 
-- Remove prototype-only helpers (`data-reload`, `data-menu-preview`).
 - Fix the phone "Proven in orbit" headline overflow.
