@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Starfish Space homepage prototype v2</title>
+<script>document.documentElement.classList.add("nav-wait","intro-pending")</script>
+<meta name="claude:search" content="A dark, technical homepage prototype for a satellite-servicing spacecraft company, framed by thin grid lines with orange crosshair glyphs at the corners. It scrolls through a hero, an ASCII-art globe with orange orbit traces and stat counters, an image revealed through a triangle tessellation on hover, a capability carousel, a light technology panel with live ASCII telemetry, a missions status table, careers, vision and news. A mission-control style landing page built to preview effects before a Webflow build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Tokens. 1rem = 16px at a 1440 viewport and scales with it (fluid), clamped for small/huge screens. */
+:root{color-scheme:dark;--bg:#0d0d0d;--ink:#f4f2ef;--mute:#bebebe;--dim:#a7a7a7;--grey:#7f7f7f;--panel:#272727;--line:rgba(127,127,127,.32);--orange:#ff7900;--cyan:#00bce4;
+  --frame:2rem;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--glass:rgba(2,2,2,.4)}
+html{font-size:clamp(11px,calc(100vw / 90),18px);scroll-behavior:smooth}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.44 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p{margin:0;font-weight:400}
+.mono{font-family:var(--mono)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (max-width:760px){html{font-size:16px}:root{--frame:1rem}}
+</style>
+</head>
+<body>
+
+<!-- ============ Shared components ============ -->
+<style>
+/* Page frame: the two vertical rules run the whole page */
+.page{position:relative}
+.page::before,.page::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line);z-index:5;pointer-events:none}
+.page::before{left:var(--frame)}.page::after{right:var(--frame)}
+.sec{position:relative}
+.rule{position:absolute;left:var(--frame);right:var(--frame);height:1px;background:var(--line);z-index:4}
+/* Crosshair glyph, centred on a grid intersection */
+.xh{position:absolute;width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;z-index:6;pointer-events:none;background:url(assets/crosshair.svg) center/contain no-repeat}
+.xh--fixed{position:fixed;z-index:45}   /* above section curtains (.sframe 40), below the nav (50) */
+.xh--line{background:var(--line);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
+@media (max-width:760px){.xh--fixed{display:none}}
+.xh--sm{width:1.125rem;height:1.125rem;margin:-.5625rem 0 0 -.5625rem}
+/* Section label + pixel strips */
+.label{position:absolute;left:2.6875rem;display:flex;align-items:center;gap:1.375rem;z-index:6;font:400 1rem/1.24 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+.label .strip{height:.8125rem;display:block}
+/* Headline + pixel glyph after it */
+.h{font:400 3.25rem/.96 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.dots{display:inline-block;width:1.5625rem;height:1.625rem;margin-left:.6rem;vertical-align:-.1em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 26' fill='%23f4f2ef'%3E%3Crect x='18.75' y='13.3' width='6.25' height='6.35'/%3E%3Crect x='12.5' y='6.95' width='6.25' height='6.35'/%3E%3Crect x='6.25' y='0' width='6.25' height='6.35'/%3E%3Crect x='0' y='0' width='6.25' height='6.35'/%3E%3Crect x='6.25' y='13.3' width='6.25' height='6.35'/%3E%3Crect x='0' y='13.3' width='6.25' height='6.35'/%3E%3Crect x='0' y='19.65' width='6.25' height='6.35'/%3E%3Crect x='18.75' y='0' width='6.25' height='6.35'/%3E%3Crect x='12.5' y='19.65' width='6.25' height='6.35'/%3E%3C/svg%3E") center/contain no-repeat}
+.lead{font:300 1.5rem/1.3 var(--sans);color:var(--mute)}
+/* Buttons: tall tile, label bottom-left, glyph bottom-right */
+.btn{position:relative;display:flex;align-items:flex-end;justify-content:space-between;width:14.0625rem;height:5rem;padding:.875rem;border-radius:2px;font:500 1rem/1 var(--sans);background:var(--ink);color:#0d0d0d;overflow:hidden;transition:color .3s}
+.btn--short{height:4.3125rem}
+.btn--dark{background:var(--panel);color:#fff}
+.btn--outline{background:transparent;color:#272727;border:1px solid var(--orange)}
+.btn i{width:.75rem;height:.75rem;flex:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.btn .tri{background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%)}
+.btn .arr{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%23ff7900' stroke-width='1.6'%3E%3Cpath d='M1 12 12 1M3 1h9v9'/%3E%3C/svg%3E") center/contain no-repeat}
+.btn span,.btn i{position:relative;z-index:1}
+/* Hover = dither wipe (js/dither.js adds .is-hovered); label swaps colour just after the band passes */
+.btn .btn__fx{position:absolute;inset:0;z-index:0}
+.btn.is-hovered{color:var(--ink);transition:color .1s .12s}.btn.is-hovered .tri{transition:background .1s .12s}
+.btn--dark.is-hovered{color:#0d0d0d}.btn--dark.is-hovered .tri{background:#0d0d0d}.btn--dark.is-hovered .arr{filter:brightness(0)}
+.btn.is-hovered .arr{transform:translate(2px,-2px)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+/* Glass panel */
+.glass{background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}
+/* Plain fade for blocks that are neither text nor media (stat counters) */
+[data-reveal]{opacity:0;transition:opacity .7s ease}
+[data-reveal].is-in{opacity:1}
+/* Dither effects (js/dither.js). Headlines get room for descenders under the mask. */
+.dm{padding-top:.14em;padding-bottom:.14em;margin-top:-.14em;margin-bottom:-.14em}
+.hglyph{display:inline-block;width:1.5625rem;height:1.5625rem;margin-left:.6rem;vertical-align:-.05em}
+</style>
+
+<div class="page">
+
+<!-- ============ Nav ============ -->
+<style>
+/* ---------- Menu overlay ---------- */
+.menu{position:fixed;inset:0;z-index:44;--ease:cubic-bezier(.75,0,.2,1)}   /* below the fixed crosshairs (45) and nav (50) */
+.menu[hidden]{display:none}
+.menu__panel{position:absolute;inset:0;background:#0d0d0d;clip-path:inset(0 50% 0 50%);transition:clip-path .55s var(--ease)}
+.menu.is-open .menu__panel{clip-path:inset(0 0 0 0)}
+.menu__frame{position:absolute;top:3.75rem;bottom:2.75rem;left:50%;right:50%;border-left:1px solid rgba(190,190,190,.55);border-right:1px solid rgba(190,190,190,.55);pointer-events:none;
+  transition:left .55s var(--ease),right .55s var(--ease),border-color .35s ease .45s,opacity .2s}
+.menu.is-open .menu__frame{left:var(--frame);right:var(--frame);border-color:transparent}
+.menu__frame .xh{background:#8a8a8a;-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat;transition:opacity .35s ease .45s}
+.menu__frame .xh:nth-child(1){left:0;top:0}.menu__frame .xh:nth-child(2){left:100%;top:0}.menu__frame .xh:nth-child(3){left:0;top:100%}.menu__frame .xh:nth-child(4){left:100%;top:100%}
+.menu.is-open .menu__frame .xh{opacity:0}
+.menu.is-closing .menu__frame{transition:left .45s var(--ease),right .45s var(--ease)}
+.menu.is-closing .menu__frame,.menu.is-closing .menu__frame .xh{border-color:rgba(190,190,190,.55);opacity:1;transition-delay:0s}
+.menu.is-closing .menu__panel{transition:clip-path .45s var(--ease)}
+/* grid: frame lines + centre line, like the page */
+.menu__v{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.menu__v--l{left:var(--frame)}.menu__v--r{right:var(--frame)}.menu__v--m{left:50%}
+.menu__label{position:absolute;left:2.6875rem;top:7.25rem;display:flex;align-items:center;gap:1.375rem;font:400 1rem/1.24 var(--mono);letter-spacing:.02em;text-transform:uppercase;color:var(--grey)}
+.menu__label .strip{display:block;height:.8125rem}
+/* items: numbered rows like the mission list */
+.menu__list{position:absolute;left:var(--frame);width:calc(50% - var(--frame));top:10.5rem;margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.menu__list>li{border-bottom:1px solid var(--line)}
+.menu__row{display:flex;align-items:center;gap:1.75rem;width:100%;padding:.95rem 2rem .95rem .6875rem;background:none;border:0;color:var(--ink);text-align:left;cursor:pointer;font:300 3.25rem/1.05 var(--sans);letter-spacing:-.01em}
+.menu__i{font:400 .875rem/1 var(--mono);color:var(--grey);width:2.25rem;flex:none;align-self:flex-start;margin-top:.55rem;transition:color .25s}
+.menu__t{position:relative;display:inline-block;padding:.14em 0;margin:-.14em 0;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.menu__go,.menu__plus{margin-left:auto;width:1.125rem;height:1.125rem;flex:none;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.menu__go{background:var(--orange);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 14L14 4M6 4h8v8' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 14L14 4M6 4h8v8' fill='none' stroke='black' stroke-width='1.6'/%3E%3C/svg%3E") center/contain no-repeat;transform:translate(-.4rem,.4rem)}
+.menu__row:hover .menu__i,.menu__row:focus-visible .menu__i{color:var(--orange)}
+.menu__row:hover .menu__t,.menu__row:focus-visible .menu__t{transform:translateX(.6rem)}
+.menu__row:hover .menu__go,.menu__row:focus-visible .menu__go{opacity:1;transform:none}
+/* future state: Vehicles group */
+.menu__plus{opacity:1;position:relative}
+.menu__plus::before,.menu__plus::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--orange);transition:transform .35s var(--ease)}
+.menu__plus::after{transform:rotate(90deg)}
+.menu__group.is-expanded .menu__plus::after{transform:rotate(0)}
+.menu__sub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease)}
+.menu__group.is-expanded .menu__sub{grid-template-rows:1fr}
+.menu__sub>ul{overflow:hidden;margin:0;padding:0;list-style:none}
+.menu__sub li{display:flex;align-items:baseline;border-top:1px solid var(--line)}
+.menu__sub a,.menu__sub li.is-soon{display:flex;align-items:baseline;gap:1.75rem;width:100%;padding:.8rem 2rem .8rem .6875rem;font:300 1.625rem/1.1 var(--sans)}
+.menu__sub small{margin-left:auto;font:400 .8125rem/1 var(--mono);color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+.menu__sub a:hover{color:var(--orange)}
+.menu__sub li.is-soon{color:var(--grey)}
+.menu__sub .menu__i{margin-top:.35rem}
+/* contact */
+.menu__contact{position:absolute;left:calc(50% + 3.1875rem);top:10.5rem;display:grid;gap:2.25rem;opacity:0;transition:opacity .6s ease}
+.menu.is-shown .menu__contact{opacity:1;transition-delay:.45s}
+.menu__contact small{display:block;margin-bottom:.6rem;font:400 1rem/1.095 var(--mono);color:var(--grey)}
+.menu__contact a{font:300 1.75rem/1.15 var(--sans)}
+.menu__contact a::after{content:" \2197";font-size:.7em;color:var(--orange)}
+.menu__contact a:hover{color:var(--orange)}
+.menu__contact p{margin:0;display:flex;gap:2rem}
+.menu__meta{display:flex;gap:2.5rem;margin-top:1.5rem;font:400 .8125rem/1 var(--mono);color:var(--grey);text-transform:uppercase;letter-spacing:.04em}
+/* contact side only: corner stream + the footer's cursor effect (50px radius, 120% hover activity) */
+.menu__bg{position:absolute;top:0;bottom:0;left:50%;right:0;opacity:.45;pointer-events:none}
+.menu__contact{z-index:1}
+.menu__preview{justify-self:start;margin-top:.5rem;padding:.45rem .7rem;background:none;border:1px dashed rgba(127,127,127,.6);color:var(--grey);font:400 .75rem/1 var(--mono);text-transform:uppercase;letter-spacing:.06em;cursor:pointer}
+.menu__preview:hover,.menu__preview[aria-pressed="true"]{color:var(--orange);border-color:var(--orange)}
+/* nav while open: menu icon becomes a close icon */
+.nav__menu span{transition:transform .35s var(--ease,cubic-bezier(.75,0,.2,1)),opacity .2s}
+.nav__menu[aria-expanded="true"] span:nth-child(1){transform:translateY(calc(.5rem - .5px)) rotate(45deg)}
+.nav__menu[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav__menu[aria-expanded="true"] span:nth-child(3){transform:translateY(calc(-.5rem + .5px)) rotate(-45deg)}
+html.menu-open{overflow:hidden}
+@media (max-width:760px){
+  .menu__bg{left:0}
+  .menu__v--m{display:none}
+  .menu__label{top:5.5rem;left:1.25rem}
+  .menu__list{left:1rem;right:1rem;width:auto;top:7.5rem}
+  .menu__row{font-size:2.25rem;gap:1rem;padding:.75rem .5rem}
+  .menu__contact{position:absolute;left:1.5rem;right:1.5rem;top:auto;bottom:2.5rem;gap:1.25rem}
+  .menu__contact a{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){.menu__panel,.menu__frame,.menu__contact{transition:none!important}}
+/* Nav = ONE glass shape: a thin full-width strip with the centred tab hanging from it, joined by concave curves.
+   A single element carries the glass (one blur, one tint, no seams); its outline is cut by mask layers that add up:
+   strip · tab body · tab bottom between the corners · 2 rounded bottom corners · 2 concave joints.
+   Tab width 51.625rem (half 25.8125), height 3.6875rem, strip .3125rem, curve radius 1rem.
+   (mask-position %: a layer w wide at "calc(50% + o)" has its left edge at W/2 - w/2 + o.) */
+.navbar{position:fixed;inset:0 0 auto;z-index:50;height:3.6875rem;pointer-events:none}
+.navbar__bg{position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px);
+  --k:linear-gradient(#000,#000);
+  -webkit-mask:
+    var(--k) 0 0/100% .3125rem no-repeat,
+    var(--k) 50% 0/51.625rem calc(100% - 1rem) no-repeat,
+    var(--k) 50% 100%/49.625rem 1rem no-repeat,
+    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% - 24.8125rem) 100%/2rem 2rem no-repeat,
+    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% + 24.8125rem) 100%/2rem 2rem no-repeat,
+    radial-gradient(circle at 0 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% - 26.3125rem) 0/1rem 1.3125rem no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% + 26.3125rem) 0/1rem 1.3125rem no-repeat;
+  mask:
+    var(--k) 0 0/100% .3125rem no-repeat,
+    var(--k) 50% 0/51.625rem calc(100% - 1rem) no-repeat,
+    var(--k) 50% 100%/49.625rem 1rem no-repeat,
+    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% - 24.8125rem) 100%/2rem 2rem no-repeat,
+    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% + 24.8125rem) 100%/2rem 2rem no-repeat,
+    radial-gradient(circle at 0 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% - 26.3125rem) 0/1rem 1.3125rem no-repeat,
+    radial-gradient(circle at 100% 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% + 26.3125rem) 0/1rem 1.3125rem no-repeat}
+.nav{pointer-events:auto;position:absolute;top:0;left:50%;transform:translateX(-50%);width:51.625rem;height:100%;display:flex;align-items:center;justify-content:space-between;padding:.3rem 1.6rem 0 1.5rem;border-radius:0 0 1rem 1rem}
+.nav__logo{display:flex;align-items:center;gap:.7rem}
+.nav__logo img{height:1.35rem;width:auto}
+.nav__links{display:flex;gap:2.2rem;margin-left:auto;margin-right:3.4rem;font-size:1rem}
+.nav__links a{position:relative}
+/* Link hovers (site.js navFx): top nav = corner frame; menu rows = decode */
+.nav__links a[data-navfx]{display:inline-block}
+/* decode: letters scramble in orange, then lock left -> right; each letter keeps its own width */
+.nfx-c{display:inline-block;text-align:center;overflow:hidden;vertical-align:top}
+.nfx-c.is-run{color:var(--orange)}
+/* frame: four corner ticks open out from the centre */
+.nfx-fr{position:absolute;left:50%;right:50%;top:-.3rem;bottom:-.3rem;pointer-events:none;transition:left .32s cubic-bezier(.75,0,.2,1),right .32s cubic-bezier(.75,0,.2,1),opacity .2s;opacity:0}
+.nfx-fr i{position:absolute;width:5px;height:5px;border:0 solid var(--orange)}
+.nfx-fr i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}.nfx-fr i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}
+.nfx-fr i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}.nfx-fr i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
+.nav__menu{width:1.875rem;height:1rem;display:grid;align-content:space-between;background:none;border:0;padding:0;cursor:pointer}
+.nav__menu span{height:1px;background:var(--ink)}
+@media (max-width:760px){.navbar__bg{display:none}.nav{width:calc(100% - 2rem);background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}.nav__links{display:none}}
+</style>
+<div class="navbar" data-nav><div class="navbar__bg" aria-hidden="true"></div>
+<nav class="nav" aria-label="Main">
+  <a class="nav__logo" href="#top" aria-label="Starfish Space home: reload page" data-reload><img src="assets/logo-word.png" alt="Starfish Space"></a>
+  <div class="nav__links"><a href="#otter" data-navfx="frame">Otter</a><a href="#technology" data-navfx="frame">Technology</a><a href="#missions" data-navfx="frame">Missions</a></div>
+  <button class="nav__menu" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+</nav></div>
+
+<!-- Menu overlay (site.js menu()): opens like the section frames, a centre line with grey crosshairs opening
+     horizontally; items flip in; contact block fades in. Future state: ?vehicles swaps the Otter row for a
+     Vehicles group that expands (data-menu-future). -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu__panel">
+    <i class="menu__v menu__v--l"></i><i class="menu__v menu__v--m"></i><i class="menu__v menu__v--r"></i>
+    <div class="menu__label"><span>Menu</span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-trigger="manual" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="51" style="width:4.4375rem"></span></div>
+    <ol class="menu__list">
+      <li class="menu__group" data-menu-future hidden>
+        <button class="menu__row" type="button" aria-expanded="false" aria-controls="menu-vehicles"><span class="menu__i">01</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Vehicles</span><i class="menu__plus" aria-hidden="true"></i></button>
+        <div class="menu__sub" id="menu-vehicles"><ul>
+          <li><a href="#otter" data-menu-close><span class="menu__i">01.1</span>Otter<small>Servicing vehicle</small></a></li>
+          <li class="is-soon"><span class="menu__i">01.2</span>Next vehicle<small>Coming soon</small></li>
+        </ul></div>
+      </li>
+      <li><a class="menu__row" href="#otter" data-menu-close><span class="menu__i">01</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Otter</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" href="#technology" data-menu-close><span class="menu__i">02</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Technology</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" href="#missions" data-menu-close><span class="menu__i">03</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Missions</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" href="#top" data-menu-close><span class="menu__i">04</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Company</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" href="#careers-h" data-menu-close><span class="menu__i">05</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">Careers</span><i class="menu__go" aria-hidden="true"></i></a></li>
+      <li><a class="menu__row" href="#top" data-menu-close><span class="menu__i">06</span><span class="menu__t" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#f4f2ef" data-dir="x" data-cell="14" data-duration="520" data-flips="6">News</span><i class="menu__go" aria-hidden="true"></i></a></li>
+    </ol>
+    <div class="menu__contact">
+      <div><small>Contact</small><a href="mailto:hello@starfishspace.com">hello@starfishspace.com</a></div>
+      <div><small>Press</small><a href="mailto:press@starfishspace.com">press@starfishspace.com</a></div>
+      <div><small>Social</small><p><a href="https://www.linkedin.com/company/starfish-space">LinkedIn</a><a href="https://x.com/StarfishSpace">X (Twitter)</a></p></div>
+      <div class="menu__meta"><span>Seattle, WA</span><span>&copy; 2027 Starfish Space</span></div>
+      <button class="menu__preview" type="button" data-menu-preview aria-pressed="false">Preview: future nav</button>   <!-- prototype only: remove for the build -->
+    </div>
+    <div class="menu__bg" aria-hidden="true" data-dither="field" data-preset="corner" data-anchor="br" data-reach=".2" data-activity=".12" data-pointer="true" data-radius="50" data-pointer-activity="1.2" data-host=".menu__panel" data-life="600" data-cell="18" data-color="#7f7f7f" data-seed="23"></div>
+  </div>
+  <div class="menu__frame" aria-hidden="true"><i class="xh"></i><i class="xh"></i><i class="xh"></i><i class="xh"></i></div>
+</div>
+
+<!-- Fixed screen-corner crosshairs: stay put while the page scrolls beneath -->
+<i class="xh xh--fixed" style="left:var(--frame);top:3.75rem" aria-hidden="true"></i><i class="xh xh--fixed" style="left:calc(100% - var(--frame));top:3.75rem" aria-hidden="true"></i>
+<i class="xh xh--fixed" style="left:var(--frame);top:calc(100vh - 2.75rem)" aria-hidden="true"></i><i class="xh xh--fixed" style="left:calc(100% - var(--frame));top:calc(100vh - 2.75rem)" aria-hidden="true"></i>
+
+<!-- Intro: the corner crosshairs split from the centre, vertically then horizontally, opening a frame onto the page
+     (site.js intro()). Everything outside the frame stays black until it has opened. -->
+<style>
+.intro{display:none;position:fixed;inset:0;z-index:60;pointer-events:none;--ease:cubic-bezier(.75,0,.2,1)}
+html.intro-pending .intro,html.intro-on .intro{display:block}   /* only when the intro script runs */
+/* Section frames (site.js sectionFrames): below the hero, each [data-frame] section opens horizontally from a
+   centred vertical line before its content plays. The box's huge shadow is the curtain; .sframe clips it to the
+   section. Crosshairs ride the box corners. */
+.sframe{position:absolute;inset:0;z-index:40;pointer-events:none;overflow:hidden}
+.sframe__box{position:absolute;left:50%;right:50%;top:0;height:100%;border:1px solid transparent;box-shadow:0 0 0 200vmax #0d0d0d;
+  transition:left .6s cubic-bezier(.75,0,.2,1),right .6s cubic-bezier(.75,0,.2,1),box-shadow .4s ease,border-color .4s ease}
+.sframe.is-armed .sframe__box{border-color:rgba(190,190,190,.55)}
+.sframe.is-open .sframe__box{left:var(--frame);right:var(--frame)}
+.sframe.is-done .sframe__box{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
+.sframe .xh{opacity:0;transition:opacity .15s ease;background:#8a8a8a;-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}   /* grey set, separate from the fixed orange ones */
+.sframe .xh:nth-child(1){left:0;top:0}.sframe .xh:nth-child(2){left:100%;top:0}.sframe .xh:nth-child(3){left:0;top:100%}.sframe .xh:nth-child(4){left:100%;top:100%}
+.sframe.is-armed .xh{opacity:1}
+.sframe.is-done .xh{opacity:0;transition:opacity .4s ease}
+html.intro-pending .xh--fixed{opacity:0}
+.intro__frame{position:absolute;top:50%;bottom:50%;left:50%;right:50%;border:1px solid rgba(190,190,190,.55);box-shadow:0 0 0 200vmax #000;
+  transition:top .65s var(--ease),bottom .65s var(--ease),left .75s var(--ease),right .75s var(--ease),box-shadow .55s ease,border-color .55s ease}
+.intro.is-v .intro__frame{top:3.75rem;bottom:2.75rem}
+.intro.is-h .intro__frame{left:var(--frame);right:var(--frame)}
+.intro.is-done .intro__frame{box-shadow:0 0 0 200vmax transparent;border-color:transparent}
+html.intro-on .xh--fixed{z-index:61;opacity:0;transition:opacity .25s ease}   /* position follows the frame's corners (site.js) */
+html.intro-on.intro-shown .xh--fixed{opacity:1}
+/* nav waits above the screen until the hero sequence has finished */
+.navbar{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+html.nav-wait .navbar{transform:translateY(-110%)}
+</style>
+<div class="intro" id="intro" aria-hidden="true"><div class="intro__frame"></div></div>
+
+<!-- ============ Hero ============ -->
+<style>
+.hero{height:100vh;height:100svh;min-height:42rem;overflow:hidden;--pb:22rem;background:#000}
+/* sits the scene 3rem lower without a gap at the top: the box is 3rem taller than the hero, anchored to the bottom (cropped by the hero) */
+.hero__img{position:absolute;left:0;top:0;width:100%;height:calc(100% + 3rem);object-fit:cover;object-position:50% 100%;animation:heroIn 2.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes heroIn{from{transform:scale(1.06)}to{transform:none}}
+.hero__h{position:absolute;left:3.875rem;bottom:2.75rem;font:400 5.25rem/.96 var(--sans);letter-spacing:-.02em;z-index:3}
+.hero__panel{position:absolute;left:50%;right:0;height:var(--pb);bottom:0;z-index:2;padding:2.5625rem 3.1875rem 0 2.6875rem}
+.hero__mask{position:absolute;inset:0;z-index:1;pointer-events:none}
+/* panel opens downward from the grid line ([data-open] in site.js) */
+.hero__panel[data-open]{clip-path:inset(0 0 100% 0);transition:clip-path .75s cubic-bezier(.65,0,.25,1)}
+.hero__panel[data-open].is-open{clip-path:inset(0 0 0 0)}
+.hero__kick{font:300 1.125rem/1.3 var(--mono);max-width:39rem}
+/* periodic orange shine through the kicker's letters (site.js heroWipe) */
+.hero__kick .kick-shine{background:linear-gradient(90deg,var(--kc) 0 36%,#ff7900 46% 54%,var(--kc) 64% 100%) 100% 0/300% 100% no-repeat;-webkit-background-clip:text;background-clip:text;color:transparent;animation:kickShine 1.4s cubic-bezier(.45,0,.25,1) forwards}
+@keyframes kickShine{from{background-position:100% 0}to{background-position:0 0}}
+.hero__p{font:300 1.5rem/1.35 var(--sans);margin-top:1.75rem;max-width:39rem}
+.hero__ctas{display:flex;gap:1.5625rem;position:absolute;left:2.6875rem;bottom:2.75rem}
+/* centre grid line draws out from the glyph when the headline starts (site.js heroLine), the panel then opens from it */
+.hero__rule{transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.hero>.xh--line{transition:opacity .4s ease .55s}
+.hero.line-wait .hero__rule{transform:scaleX(0)}
+.hero.line-wait>.xh--line{opacity:0;transition:none}
+/* between phone and full layouts the type stops shrinking while the panel narrows: the panel grows taller so the copy clears the buttons */
+@media (min-width:761px) and (max-width:990px){.hero{--pb:max(22rem,calc(22rem + (990px - 100vw) * .2))}.hero__panel{padding-right:2rem}}
+/* same range: type has stopped shrinking (11px rem floor) while the window keeps narrowing, so blocks placed for the
+   full layout are pinned to the frame's right edge instead of running off-screen */
+@media (min-width:761px) and (max-width:990px){
+  .why .why__p2{left:auto;right:calc(var(--frame) + 2rem);width:min(41rem,calc(50vw - 3rem))}
+  .foot .foot__c{left:auto;right:calc(var(--frame) + 2rem)}
+}
+.hero__glyph{position:absolute;left:calc(50% - .84375rem);bottom:calc(var(--pb) - .84375rem);width:1.6875rem;height:1.6875rem;z-index:6}
+.scrollcue{position:absolute;left:50%;bottom:.75rem;width:1.125rem;height:1.34rem;margin-left:-.5625rem;z-index:7}
+.scrollcue span{position:absolute;left:0;width:47.4%;height:20%;border-radius:0 0 999px 999px;background:var(--ink);animation:cue 1.6s infinite}
+.scrollcue span:nth-child(even){left:52.6%}
+.scrollcue span:nth-child(1),.scrollcue span:nth-child(2){top:0}
+.scrollcue span:nth-child(3),.scrollcue span:nth-child(4){top:26.7%;animation-delay:.15s}
+.scrollcue span:nth-child(5),.scrollcue span:nth-child(6){top:53.3%;animation-delay:.3s}
+.scrollcue span:nth-child(7),.scrollcue span:nth-child(8){top:80%;animation-delay:.45s}
+.scrollcue span:nth-child(2){animation-delay:.8s}.scrollcue span:nth-child(4){animation-delay:.95s}.scrollcue span:nth-child(6){animation-delay:1.1s}.scrollcue span:nth-child(8){animation-delay:1.25s}
+@keyframes cue{0%,60%,100%{background:var(--ink)}20%{background:var(--orange)}}
+@media (max-width:760px){
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero__h{position:relative;left:auto;top:auto;padding:0 1.5rem 1.5rem;font-size:3.2rem}
+  .hero__panel{position:relative;left:auto;top:auto;padding:1.5rem 1.5rem 2rem}
+  .hero__ctas{position:static;margin-top:1.5rem;flex-wrap:wrap}.hero__glyph,.hero .xh{display:none}
+}
+</style>
+<header class="sec hero" id="top">
+  <video class="hero__img" id="hero-video" src="assets/hero.mp4" muted loop playsinline preload="auto" data-autopause data-start="5.5" aria-hidden="true" disablepictureinpicture></video>
+  <div class="hero__mask" id="hero-bg" aria-hidden="true" data-dither="reveal" data-style="fade" data-trigger="media:#hero-video" data-wait="#intro" data-color="#0d0d0d" data-cell="36" data-duration="1100"></div>
+  <h1 class="hero__h dm" id="hero-h" data-dither="reveal" data-style="flip" data-trigger="from:#hero-bg" data-delay="550" data-cover="none" data-ink="#f4f2ef" data-dir="x">Go beyond<br>your limits<span class="hglyph" data-dither="glyph" data-trigger="under:#hero-h" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h1>
+  <div class="hero__panel glass" id="hero-panel" data-open="from:#hero-h" data-open-delay="850">
+    <p class="hero__kick dm" id="hero-kick" data-dither="reveal" data-style="flip" data-trigger="from:#hero-panel" data-delay="300" data-duration="900" data-cover="none" data-ink="#f4f2ef" data-dir="x">Fuel runs out. Orbits drift. Missions change.</p>
+    <p class="hero__p" data-dither-fade="450" data-fade-with="#hero-kick">Otter is a compact, autonomous spacecraft that finds, docks with, and services satellites already in space, including ones never built to be serviced.</p>
+    <div class="hero__ctas" id="hero-ctas" data-dither="reveal" data-style="flip" data-content="media" data-trigger="from:#hero-kick" data-delay="750" data-cover="none" data-ink="#f4f2ef" data-cell="18" data-dir="x">
+      <a data-dither-ink class="btn btn--dark btn--short" href="#otter"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#f4f2ef" data-cell="16"></span><span>Meet Otter</span><i class="arr"></i></a>
+      <a data-dither-ink class="btn btn--short" href="#otter"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Watch Otter Dock</span><i class="tri"></i></a>
+    </div>
+  </div>
+  <span class="hero__glyph" aria-hidden="true" data-dither="glyph" data-trigger="from:#hero-panel" data-delay="0" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef"></span>
+  <div class="rule hero__rule" style="bottom:var(--pb)"></div>
+  <i class="xh xh--line" style="left:var(--frame);top:calc(100% - var(--pb))"></i><i class="xh xh--line" style="left:calc(100% - var(--frame));top:calc(100% - var(--pb))"></i>
+  <div class="scrollcue" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</header>
+
+<!-- ============ Proven in orbit ============ -->
+<style>
+.proof{height:54.6875rem}
+.proof__globe{position:absolute;left:calc(75% - 16.5rem);top:3.9375rem;width:33rem;height:33rem;--earth-ink:#6d6d6d}
+.proof__h{position:absolute;left:4.25rem;top:28.4375rem}
+.stats{position:absolute;left:3.9375rem;right:3.9375rem;top:39.1875rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem}
+.stat{border-top:1px solid var(--line);padding-top:.375rem}
+.stat b{display:block;font:400 4.5rem/1.09 var(--sans);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.stat p{font:400 1.125rem/1.445 var(--mono);color:var(--dim);margin-top:.375rem}
+.stat ul{display:flex;gap:1.8rem;list-style:none;margin:.375rem 0 0;padding:0;font:400 1.5rem/1.09 var(--sans);text-transform:uppercase}
+@media (max-width:760px){
+  .proof{height:auto;padding:3rem 1.5rem}
+  .proof__globe{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:1}
+  .proof__h{position:static;margin:1rem 0 2rem}.stats{position:static;grid-template-columns:1fr;gap:2rem}
+}
+</style>
+<section class="sec proof" aria-labelledby="proof-h" data-frame>
+  <div class="proof__globe" data-fx="ascii-earth" data-counter="#orbit-hours" data-font="7"></div>
+  <h2 class="h proof__h dm" id="proof-h" data-dither="reveal" data-style="flip" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Proven in orbit.<br>Already under contract<span class="hglyph" data-dither="glyph" data-trigger="under:#proof-h" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h2>
+  <div class="stats" data-reveal>
+    <div class="stat"><b data-count="5" data-suffix="+">0</b><p>servicing missions signed including</p><ul><li>NASA</li><li>SES</li><li>U.S Space Force</li></ul></div>
+    <div class="stat"><b id="orbit-hours">0</b><p>hours on orbit</p></div>
+    <div class="stat"><b data-count="3000" data-plain>0</b><p>EP Thruster firings in close proximity</p></div>
+  </div>
+  <div class="rule" style="bottom:0"></div>
+</section>
+
+<!-- ============ Why Otter: Your satellite needs more ============ -->
+<style>
+.why{height:58.625rem}
+.why .label{top:.5rem}
+.why__h{position:absolute;left:3.875rem;top:6.375rem;max-width:42rem;z-index:2}
+.why__p{position:absolute;left:4.1875rem;top:11.5rem;width:34.25rem;font:300 1.5rem/1.24 var(--sans);color:var(--mute)}
+.why__cue{position:absolute;left:3.8125rem;top:29.25rem;width:18rem;font:400 1.125rem/1.35 var(--mono);color:var(--grey)}
+.why__cue .moons{display:block;position:relative;width:1.4777rem;height:3.524rem;margin-top:1.25rem}
+.why__cue .moons span{position:absolute;width:47.4%;height:10%;border-radius:0 0 999px 999px;background:#4d4d4d;animation:cueGrey 3.8s infinite;animation-delay:var(--d)}
+@keyframes cueGrey{0%,25%,100%{background:#4d4d4d}8.4%{background:var(--orange)}}
+.why__tess{position:absolute;right:var(--frame);top:0;width:57.0441rem;height:37.03rem;cursor:crosshair}
+.why__hint{position:absolute;right:3rem;top:38rem;font:400 .8125rem/1 var(--mono);color:var(--grey);letter-spacing:.04em}
+.why__h2{position:absolute;left:3.875rem;top:48.5rem}
+.why__p2{position:absolute;left:45rem;top:48.5rem;width:41rem;font:300 1.5rem/1.24 var(--sans);color:var(--mute)}
+@media (max-width:760px){
+  .why{height:auto;padding:4rem 1.5rem 3rem}.why>*{position:relative!important;left:auto!important;top:auto!important;right:auto!important;width:auto!important}
+  .why__tess{width:100%;height:auto;aspect-ratio:913/593;margin:2rem 0}.why__p,.why__cue,.why__p2{margin-top:1rem}.why__h2{margin-top:2rem}.why__hint{display:none}
+}
+</style>
+<section class="sec why" id="otter" aria-labelledby="why-h" data-frame>
+  <div class="rule" style="top:0"></div>
+  <div class="label">Why Otter<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="11" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="29" style="width:10.4375rem"></span></div>
+  <h2 class="h why__h dm" id="why-h" data-dither="reveal" data-style="flip" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Your satellite needs more<span class="hglyph" data-dither="glyph" data-trigger="under:#why-h" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h2>
+  <p class="why__p" data-dither-fade data-fade-with="#why-h">Fuel runs low, orbits drift, and missions change. Your satellite still has work left in it, and replacing it takes years.</p>
+  <div class="why__tess" data-fx="tess" data-src="assets/needmore.jpg" data-cols="16" data-rows="17" data-base-grid="8,8" data-radius="175" data-avoid=".why__h,.why__p,.why__cue"
+       data-base="0,6 1,3 1,4 1,5 1,6 2,1 2,2 2,3 2,4 2,5 2,7 3,2 3,3 3,4 3,5 3,6 3,7 4,0 4,1 4,2 4,3 4,4 4,5 4,6 5,1 5,2 5,3 5,4 5,6 5,7 6,0 6,1 6,4 6,5 7,1 7,4"
+       role="img" aria-label="Flight-control screen warning of orbit drift and low fuel, seen through a triangular mosaic"></div>
+  <p class="why__hint" aria-hidden="true">Move across the mosaic</p>
+  <p class="why__cue">Scroll to see how we solve your problem<span class="moons" aria-hidden="true"><span style="left:0;top:0;--d:0s"></span><span style="left:52.6%;top:0;--d:.8s"></span><span style="left:0;top:13.33%;--d:.15s"></span><span style="left:52.6%;top:13.33%;--d:.95s"></span><span style="left:0;top:26.67%;--d:.3s"></span><span style="left:52.6%;top:26.67%;--d:1.1s"></span><span style="left:0;top:40%;--d:.45s"></span><span style="left:52.6%;top:40%;--d:1.25s"></span><span style="left:0;top:53.33%;--d:.6s"></span><span style="left:52.6%;top:53.33%;--d:1.4s"></span><span style="left:0;top:66.67%;--d:.75s"></span><span style="left:52.6%;top:66.67%;--d:1.55s"></span><span style="left:0;top:80%;--d:.9s"></span><span style="left:52.6%;top:80%;--d:1.7s"></span><span style="left:0;top:90%;--d:1.05s"></span><span style="left:52.6%;top:90%;--d:1.85s"></span></span></p>
+  <h2 class="h why__h2 dm" id="why-h2" data-dither="reveal" data-style="flip" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Otter comes to you<span class="hglyph" data-dither="glyph" data-trigger="under:#why-h2" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h2>
+  <p class="why__p2" data-dither-fade data-fade-with="#why-h2">It launches to LEO or GEO, tracks down your satellite on its own, and docks. No special port and no changes to your spacecraft.</p>
+</section>
+
+<!-- ============ Capabilities carousel ============ -->
+<style>
+.caps{height:52.625rem;overflow:hidden}
+.caps__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* one clip per capability: the active clip sits on top; a new one wipes in over the last with the no-cover flip (site.js carousel) */
+.caps__stage{position:absolute;inset:0;overflow:hidden;background:#0d0d0d}
+.caps__clip{position:absolute;inset:0;visibility:hidden}
+.caps__clip.is-prev{visibility:visible;z-index:1}.caps__clip.is-on{visibility:visible;z-index:2}
+.caps__stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(13,13,13,.82) 0,rgba(13,13,13,.6) 28rem,rgba(13,13,13,0) 44rem)}
+.slide{transition:opacity .3s,transform .3s}.slide.is-active{transition:opacity .6s .25s,transform .6s .25s}
+.caps__clip video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}
+.caps__ph{position:absolute;right:calc(var(--frame,1.5rem) + .75rem);bottom:1.25rem;z-index:3;margin:0;font:400 .75rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:rgba(244,242,239,.55);border:1px solid rgba(244,242,239,.3);padding:.3rem .5rem}
+/* index: one segment per capability; the bar fills while its clip plays (--p, 0..1) */
+.card__index{position:absolute;left:2.25rem;right:2.25rem;top:27.75rem;display:flex;gap:2rem;opacity:0;transform:translateY(.75rem);transition:opacity .7s .9s,transform .9s .9s cubic-bezier(.2,.7,.2,1)}
+.card.is-open>.card__index{opacity:1;transform:none}
+.card__index button{flex:none;display:flex;align-items:center;gap:.625rem;background:none;border:0;padding:.5rem 0;min-height:44px;cursor:pointer;font:400 1rem/1 var(--mono);color:var(--mute);transition:color .3s}
+.card__index button:hover,.card__index button.is-active{color:var(--orange)}
+.card__index button:not(.is-active){display:none}
+.card .slides{top:31rem}
+@media (max-width:990px){.card__index button{min-height:2.75rem}}
+@media (max-width:760px){.caps .card{--ch:50rem}.card__index button{min-height:44px}}
+.card .slide .slide__n{display:none}
+
+.orbit .tag{transition:background .3s,color .3s,border-color .3s,opacity .3s}
+.card{position:absolute;left:1.4375rem;top:2.75rem;width:31.25rem;--ch:47.125rem;height:var(--ch);z-index:3;--ease:cubic-bezier(.75,0,.2,1)}
+/* Open on view: glass panel unrolls downward from its top edge; bottom crosshairs ride the opening edge; content fades in after */
+.card .card__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.card .xh--bot{transform:translateY(calc(1.125rem - var(--ch)));transition:transform 1.2s var(--ease)}
+.card .xh--top{opacity:0;transition:opacity .4s}
+.card>.orbit,.card>.slides,.card>.card__nav,.card>.card__strip{opacity:0;transform:translateY(.75rem);transition:opacity .7s .85s,transform .9s .85s cubic-bezier(.2,.7,.2,1)}
+.card>.slides{transition-delay:1s}.card>.card__nav{transition-delay:1.15s}
+.card.is-open .card__in{clip-path:inset(0)}
+.card.is-open .xh--bot{transform:none}
+.card.is-open .xh--top{opacity:1}
+.card.is-open>.orbit,.card.is-open>.slides,.card.is-open>.card__nav,.card.is-open>.card__strip{opacity:1;transform:none}
+.card__in{position:absolute;inset:.5625rem;border:1px solid rgba(127,127,127,.5)}
+.card .xh--sm{z-index:4;background:var(--ink);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
+.orbit{position:absolute;left:6rem;top:5.25rem;width:18.9375rem;height:21.6875rem}
+/* globe: canvas rings + labels riding points on them (js/fx-globe.js) */
+.orbit .tag{left:0;top:0;z-index:2;will-change:transform;font-size:.9375rem;line-height:1.3;padding:.25rem .5625rem;letter-spacing:.04em;text-transform:uppercase}
+/* first appearance: thin line, then the box opens from its centre (fx-globe.js) */
+.orbit .tag--pre{clip-path:inset(0 50% 0 50%)}
+.orbit .tag--in{animation:tagIn .6s linear both}
+@keyframes tagIn{0%{clip-path:inset(0 50% 0 50%)}8%{clip-path:inset(0 calc(50% - 1px) 0 calc(50% - 1px))}35%{clip-path:inset(0 calc(50% - 1px) 0 calc(50% - 1px));animation-timing-function:cubic-bezier(.3,0,.2,1)}100%{clip-path:inset(0 0 0 0)}}
+
+.tag{position:absolute;padding:.25rem .625rem;font:400 1.125rem/1.44 var(--mono);white-space:nowrap;background:var(--ink);color:#272727;border:1px solid var(--ink);cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.tag.is-active{background:#000;color:var(--orange);border-color:var(--orange)}
+.slides{position:absolute;left:2.25rem;right:2.25rem;top:29.125rem}
+.slide{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(.75rem);transition:opacity .6s,transform .6s;pointer-events:none}
+.slide.is-active{opacity:1;transform:none;pointer-events:auto}
+.slide .slide__n{font:400 1.125rem/1.44 var(--mono);color:var(--orange);margin:0}
+.slide h3{font:400 2rem/1.35 var(--sans);margin-top:.1rem}
+.slide p{font:300 1.125rem/1.44 var(--sans);color:var(--mute);max-width:26.5rem;margin-top:.4rem}
+.card__nav{position:absolute;left:2.4375rem;right:2.5rem;bottom:2.25rem;display:flex;justify-content:space-between;font:400 1rem/1.36 var(--mono);text-transform:uppercase}
+.card__nav button{background:none;border:0;color:var(--ink);font:inherit;text-transform:uppercase;display:flex;align-items:center;gap:.625rem;cursor:pointer;padding:.5rem 0;min-height:44px}
+.card__nav button:hover{color:var(--orange)}
+.card__nav i{width:.75rem;height:.75rem;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' fill='none' stroke='%23ff7900' stroke-width='1.6'%3E%3Cpath d='M1 12 12 1M3 1h9v9'/%3E%3C/svg%3E") center/contain no-repeat;transition:translate .3s}
+.card__nav [data-next] i{rotate:45deg}.card__nav [data-prev] i{rotate:-135deg}
+.card__nav [data-next]:hover i{translate:3px 0}.card__nav [data-prev]:hover i{translate:-3px 0}
+.card__strip{position:absolute;right:.5625rem;bottom:calc(100% + .375rem);width:4.4375rem;height:.8125rem}
+.card__strip>span{position:absolute;inset:0;display:block}
+@media (max-width:760px){.caps{height:auto;padding:22rem 0 1rem}.card{position:relative;left:auto;top:auto;width:auto;margin:0 1rem;--ch:46rem}.orbit{left:50%;margin-left:-9.5rem}}
+</style>
+<section class="sec caps" aria-label="What Otter does" data-carousel data-frame>
+  <div class="caps__stage" aria-hidden="true">
+    <div class="caps__clip" data-clip="0" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="auto" poster="assets/cap-life.jpg" src="assets/cap-life.mp4"></video></div>
+    <div class="caps__clip" data-clip="1" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-disposal.jpg" src="assets/cap-disposal.mp4"></video></div>
+    <div class="caps__clip" data-clip="2" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-dso.jpg" src="assets/cap-dso.mp4"></video></div>
+  </div>
+  <p class="caps__ph" aria-hidden="true">Placeholder footage</p>
+  <div class="card" data-open>
+    <div class="card__in glass"></div>
+    <i class="xh xh--sm xh--top" style="left:.5625rem;top:.5625rem"></i><i class="xh xh--sm xh--top" style="left:calc(100% - .5625rem);top:.5625rem"></i>
+    <i class="xh xh--sm xh--bot" style="left:.5625rem;top:calc(100% - .5625rem)"></i><i class="xh xh--sm xh--bot" style="left:calc(100% - .5625rem);top:calc(100% - .5625rem)"></i>
+    <div class="card__strip" aria-hidden="true"><span data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="37"></span></div>
+    <div class="orbit" data-fx="globe" data-color="#f4f2ef" data-scale=".85" data-shell="1.15" data-speed=".45" data-ring-speed=".75" data-axis="12">
+      <button class="tag" data-tag="0" data-a=".38" data-phase="20">Life Extension</button>
+      <button class="tag" data-tag="1" data-a="-.48" data-phase="140">Disposal</button>
+      <button class="tag" data-tag="2" data-a="-.02" data-phase="260">Dynamic Space Operation</button>
+    </div>
+    <div class="card__index">
+      <button data-tag="0" aria-label="01 Life extension"><span>01</span></button>
+      <button data-tag="1" aria-label="02 Disposal"><span>02</span></button>
+      <button data-tag="2" aria-label="03 Dynamic space operation"><span>03</span></button>
+    </div>
+    <div class="slides" aria-live="polite">
+      <div class="slide" data-slide><p class="slide__n">01</p><h3>Life extension</h3><p>Otter docks and takes over station-keeping, adding years to a satellite that's running low on fuel.</p></div>
+      <div class="slide" data-slide><p class="slide__n">02</p><h3>Disposal</h3><p>At end of life, Otter captures a retired satellite and moves it out of the way, clearing valuable orbits for what comes next.</p></div>
+      <div class="slide" data-slide><p class="slide__n">03</p><h3>Dynamic space operation</h3><p>Otter repositions and inspects satellites on demand, so operators can respond as missions change.</p></div>
+    </div>
+    <div class="card__nav"><button data-prev><i aria-hidden="true"></i>Previous</button><button data-next>Next<i aria-hidden="true"></i></button></div>
+  </div>
+</section>
+
+<!-- ============ Technology (light) ============ -->
+<style>
+.tech{padding-bottom:6.375rem}
+.tech__light{position:relative;margin:0 var(--frame);height:47.5rem;background:var(--ink);color:#272727;overflow:hidden}
+.tech__ascii{position:absolute;inset:0}
+.tech__head{position:relative;z-index:1;padding:6rem 0 0 2rem;width:38rem}
+.tech__head h2{font:500 1.375rem/1.35 var(--mono);width:max-content;max-width:100%}
+.tech__head p{font:400 1.25rem/1.5 var(--sans);color:#6f6d6a;margin-top:2.5rem;max-width:36rem}
+.tech__head p b{font-weight:400;color:#272727}
+.tech__head .btn{margin-top:3rem}
+.cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4375rem;margin:-14.125rem 4rem 0}
+.tc__img{aspect-ratio:422/427;overflow:hidden;background:#151515}
+.tc__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tc:hover .tc__img img{transform:scale(1.04)}
+.tc h3{font:400 1.75rem/1.44 var(--sans);color:#fff;margin-top:1.5rem}
+.tc p{font:300 1.125rem/1.44 var(--sans);color:var(--mute);margin-top:.375rem}
+@media (max-width:760px){.tech__light{height:auto;padding-bottom:22rem}.tech__head{width:auto;padding:3rem 1.5rem 0}.cards{grid-template-columns:1fr;margin:-18rem 1.5rem 0;gap:2.5rem}}
+</style>
+<section class="sec tech" id="technology" aria-labelledby="tech-h" data-frame>
+  <div class="tech__light">
+    <div class="tech__ascii" data-otter-ascii data-fps="15" data-theme="light" data-bg="#F4F2EF" data-accent="#ff7900" data-fit="auto" data-hud="full" data-pad="28"
+         data-font="7" data-hud-font="9" data-fit-region="0.42,0,1,.7" data-earth="true" data-earth-pos="0.68,0.5,6"></div>
+    <div class="tech__head">
+      <h2 class="dm" id="tech-h" data-dither="reveal" data-style="flip" data-color="#f4f2ef" data-ink="#0d0d0d" data-dir="x" data-ascii-avoid>Solving complex problems with software.</h2>
+      <p data-ascii-avoid data-dither-fade data-fade-with="#tech-h"><b>Others answer docking with big, bespoke hardware.</b> We put the hard part in autonomous software, so Otter is compact, faster to build, and affordable enough to make servicing routine.</p>
+      <a class="btn btn--outline" href="#technology" data-ascii-avoid><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Our Technology</span><i class="arr"></i></a>
+    </div>
+  </div>
+  <div class="cards">
+    <article class="tc"><div class="tc__img" id="tc0" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:28% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc0" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">No custom interface required</span></h3><p data-dither-fade data-fade-with="#tc0">Otter's capture mechanism docks with unprepared surfaces. Operators don't need to install docking ports or standard interfaces, so satellites already in orbit can be serviced.</p></article>
+    <article class="tc"><div class="tc__img" id="tc1" data-dither="reveal" data-style="flip" data-content="media" data-delay="350" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:55% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc1" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">When and where you need it</span></h3><p data-dither-fade data-fade-with="#tc1">Otter is offered as a service. Because it finds and docks with satellites on its own, in LEO or GEO, you can call on Otter when and where you need it.</p></article>
+    <article class="tc"><div class="tc__img" id="tc2" data-dither="reveal" data-style="flip" data-content="media" data-delay="700" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:88% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc2" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Affordable by design</span></h3><p data-dither-fade data-fade-with="#tc2">With the hard part in software, Otter stays compact. It's faster to build, can share a ride to orbit and runs on efficient electric thrusters, keeping servicing affordable enough to become routine.</p></article>
+  </div>
+</section>
+
+<!-- ============ Missions ============ -->
+<style>
+.missions{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:36.1875rem;margin:0 var(--frame)}
+.missions .label{left:.6875rem;top:.5rem}
+.missions__l{padding:4rem 0 0 1.875rem;border-right:1px solid var(--line)}
+.missions__l .btn{margin-top:3.6rem}
+.mrow{display:grid;grid-template-columns:1fr 10.5rem;padding:1.2rem 0 1.1rem 1.9rem;border-bottom:1px solid var(--line)}
+.mrow small{display:block;font:400 1rem/1.44 var(--mono);color:var(--dim)}
+.mrow strong{display:block;font:500 1.75rem/1.44 var(--sans);margin-top:.2rem}
+/* split-flap mission names (site.js flapboards): each letter cycles random characters, then lands */
+.fb-w{white-space:nowrap}
+.fb-c{position:relative;display:inline-block}
+.fb-c.is-run{color:transparent}
+.fb-c.is-run::after{content:attr(data-g);position:absolute;left:-.2em;right:-.2em;top:0;text-align:center;color:var(--ink)}
+.pill{display:inline-block;margin-top:.45rem;padding:.25rem .625rem;border-radius:4px;font:500 1rem/1.44 var(--mono);letter-spacing:.1em;background:#442000;color:var(--orange)}
+.pill--live{background:#003743;color:var(--cyan)}
+.pill--live::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--cyan);margin-right:.5rem;vertical-align:.1em;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.15}}
+.missions__r{position:relative}
+.mmore{display:flex;align-items:center;justify-content:space-between;padding:1rem 0 0 1.4rem;height:5.5rem}
+.mmore p{font:400 1rem/1.6 var(--mono);color:var(--grey)}
+.mmore p::after{content:"_";animation:blink 1s steps(1) infinite}
+.mmore__field{position:absolute;right:0;bottom:0;width:20.1875rem;height:6.375rem}
+@media (max-width:760px){.missions{grid-template-columns:1fr}.missions__l{border:0;padding:4rem 1rem 2rem}.mrow{padding-left:1rem}.mmore__field{display:none}}
+</style>
+<section class="sec" id="missions" aria-labelledby="missions-h" data-frame>
+  <div class="rule" style="top:0"></div>
+  <div class="missions">
+    <div class="label">Missions<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="5" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#7f7f7f" data-seed="17" style="width:10.4375rem"></span></div>
+    <div class="missions__l">
+      <h2 class="h dm" id="missions-h" data-dither="reveal" data-style="flip" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Signed, scheduled,<br>and on the way to orbit<span class="hglyph" data-dither="glyph" data-trigger="under:#missions-h" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef" aria-hidden="true"></span></h2>
+      <a class="btn" href="#missions"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>All Missions</span><i class="tri"></i></a>
+    </div>
+    <div class="missions__r">
+      <div class="mrow"><div><small data-dither-fade="1" data-fade-with="#mn1">Mission:</small><strong id="mn1" data-flapboard="from:#missions-h" data-delay="250">Otter Pup 2</strong></div><div data-dither-fade="350" data-fade-with="#mn1"><small>Status:</small><span class="pill pill--live">IN ORBIT</span></div></div>
+      <div class="mrow"><div><small data-dither-fade="1" data-fade-with="#mn2">Mission:</small><strong id="mn2" data-flapboard="from:#missions-h" data-delay="550">U.S. Space Force</strong></div><div data-dither-fade="350" data-fade-with="#mn2"><small>Status:</small><span class="pill">SIGNED</span></div></div>
+      <div class="mrow"><div><small data-dither-fade="1" data-fade-with="#mn3">Mission:</small><strong id="mn3" data-flapboard="from:#missions-h" data-delay="850">NASA</strong></div><div data-dither-fade="350" data-fade-with="#mn3"><small>Status:</small><span class="pill">SIGNED</span></div></div>
+      <div class="mmore">
+        <p>More missions incoming...</p>
+        <div class="mmore__field" aria-hidden="true" data-dither="field" data-preset="corner" data-cell="18" data-color="#7f7f7f" data-seed="12"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Careers ============ -->
+<style>
+.careers{position:relative;display:grid;grid-template-columns:1fr 1fr;margin:0 var(--frame);border-top:1px solid var(--line)}
+.careers .label{left:.6875rem;top:.625rem;color:#d9d9d9}
+.careers__img{aspect-ratio:687/677;overflow:hidden}
+.careers__img img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.careers__txt{padding:3.9rem 3.5rem 0 3.1rem}
+.careers__txt p{font:300 1.25rem/1.45 var(--sans);color:var(--mute);margin-top:1.75rem;max-width:32rem}
+.careers__txt b{font-weight:400;color:var(--ink)}
+.careers__q{font:400 1.125rem/1.44 var(--mono)!important;color:var(--ink)!important;margin-top:5.5rem!important}
+.careers .btn{margin-top:1rem}
+@media (max-width:760px){.careers{grid-template-columns:1fr}.careers__txt{padding:2.5rem 1rem 4rem}.careers__q{margin-top:2.5rem!important}}
+</style>
+<section class="sec" aria-labelledby="careers-h" data-frame>
+  <div class="careers">
+    <div class="label">Careers<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="41" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="3" style="width:10.4375rem"></span></div>
+    <div class="careers__img" id="careers-img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18"><img src="assets/placeholder.jpg" alt="Otter spacecraft in orbit"></div>
+    <div class="careers__txt">
+      <h2 class="h dm" id="careers-h" data-dither="reveal" data-style="flip" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">The best team for the hardest work in space.</h2>
+      <p data-dither-fade data-fade-with="#careers-h">We're engineers, operators and builders who go looking for hard problems. Before Otter flies, we machine, wire, test and simulate it thousands of times in <b>Tukwila, Washington.</b></p>
+      <div data-dither-fade="600" data-fade-with="#careers-h">
+      <p class="careers__q">Ready to work alongside the industry's best?</p>
+      <a class="btn btn--short" href="#careers-h"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Open Roles</span><i class="tri"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Vision ============ -->
+<style>
+.vision{height:44.125rem;overflow:hidden;border-top:1px solid var(--line)}
+.vision .label{top:.875rem;color:#d9d9d9}
+.vision__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.vcard{position:absolute;right:3.875rem;top:2.875rem;width:30.125rem;--ch:38.66rem;height:var(--ch);z-index:3;--ease:cubic-bezier(.75,0,.2,1)}
+/* Open on view, like the capabilities card: glass unrolls downward, bottom crosshairs ride the edge, content fades in after */
+.vcard .vcard__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--ease)}
+.vcard .xh--bot{transform:translateY(calc(0px - var(--ch)));transition:transform 1.2s var(--ease)}
+.vcard .xh--top{opacity:0;transition:opacity .4s}
+.vcard>.vcard__body{opacity:0;transform:translateY(.75rem);transition:opacity .7s .85s,transform .9s .85s cubic-bezier(.2,.7,.2,1)}
+.vcard.is-open .vcard__in{clip-path:inset(0)}
+.vcard.is-open .xh--bot{transform:none}
+.vcard.is-open .xh--top{opacity:1}
+.vcard.is-open>.vcard__body{opacity:1;transform:none}
+.vcard__in{position:absolute;inset:0;border:1px solid rgba(127,127,127,.5)}
+.vcard__body{position:relative;padding:2.3rem 2.1rem;height:100%}
+.vcard small{display:block;font:300 1.125rem/1.34 var(--mono);max-width:22rem}
+.vcard h2{margin-top:1.1rem;max-width:26rem}
+.vcard__mark{width:2.34rem;margin-top:1.6rem}
+.vcard .btn{position:absolute;left:2.1rem;bottom:2.4rem}
+@media (max-width:760px){.vision{height:auto;padding:20rem 0 2rem}.vcard{position:relative;right:auto;top:auto;width:auto;margin:0 1rem;--ch:30rem}}
+</style>
+<section class="sec vision" id="vision" aria-labelledby="vision-h" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-frame>
+  <img class="vision__img" src="assets/placeholder.jpg" alt="" aria-hidden="true" data-dither-ink>
+  <div class="label">Vision<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="23" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="61" style="width:10.4375rem"></span></div>
+  <div class="vcard" id="vcard" data-open="after:#vision">
+    <div class="vcard__in glass"></div>
+    <i class="xh xh--sm xh--top" style="left:0;top:0"></i><i class="xh xh--sm xh--top" style="left:100%;top:0"></i><i class="xh xh--sm xh--bot" style="left:0;top:100%"></i><i class="xh xh--sm xh--bot" style="left:100%;top:100%"></i>
+    <div class="vcard__body">
+      <small>Earth runs on infrastructure. Space has almost none.</small>
+      <h2 class="h dm" id="vision-h" data-dither="reveal" data-style="flip" data-color="#1a1a1a" data-ink="#f4f2ef" data-dir="x" data-trigger="after:#vcard">We're building the missing piece</h2>
+      <img class="vcard__mark" src="assets/logo-icon.png" alt="">
+      <a class="btn" href="#vision-h"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Build With Us</span><i class="tri"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ News ============ -->
+<style>
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--frame);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ni{display:flex;gap:1.125rem;padding:.75rem .7rem .75rem .7rem}
+.ni+.ni{border-left:1px solid var(--line)}
+.ni__img{width:7.9375rem;height:7.9375rem;flex:none;overflow:hidden}
+.ni__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ni:hover .ni__img img{transform:scale(1.08)}
+.ni div:last-child{display:flex;flex-direction:column;justify-content:space-between;padding:.45rem 0}
+.ni h3{font:400 1.125rem/1.36 var(--sans);color:#a3a3a3;transition:color .3s}
+.ni:hover h3{color:var(--ink)}
+.ni span{font:400 1rem/1.36 var(--mono);color:#a3a3a3}
+.ni span::after{content:" \2197";color:var(--orange)}
+@media (max-width:760px){.news{grid-template-columns:1fr}.ni+.ni{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="sec" aria-label="News" data-frame>
+  <div class="news">
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="0"><img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="120"><img src="assets/placeholder.jpg" alt="" style="object-position:60% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="240"><img src="assets/placeholder.jpg" alt="" style="object-position:85% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+  </div>
+</section>
+
+<!-- ============ Footer ============ -->
+<style>
+.foot{position:relative;height:32.375rem;overflow:hidden}
+.foot__logo{position:absolute;left:4.375rem;top:5.125rem;width:9.8125rem}
+.foot__nav{position:absolute;left:32.125rem;top:5.125rem;display:grid;gap:1.875rem;list-style:none;margin:0;padding:0;font:300 1.3125rem/1.095 var(--sans)}
+.foot__nav a:hover,.foot__c a:hover{color:var(--orange)}
+.foot__c{position:absolute;left:60.0625rem;top:5.125rem;display:grid;gap:1.875rem;width:16.3rem}
+.foot__c small{font:400 1rem/1.095 var(--mono);color:var(--grey)}
+.foot__c a{font:300 1.3125rem/1.095 var(--sans);white-space:nowrap}
+.foot__c a::after{content:" \2197";font-size:.75em;color:var(--orange)}
+.foot__c div{display:flex;gap:1.875rem}
+.foot__bar{position:absolute;left:var(--frame);right:var(--frame);top:27.2rem;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:4.8rem;padding:1.1rem 1.5rem 0 0;font:400 .8125rem/1 var(--mono);color:var(--grey)}
+.foot__bg{position:absolute;inset:0;opacity:.5;pointer-events:none}
+.note{position:absolute;left:4.375rem;top:17.5rem;font:400 .8125rem/1.4 var(--mono);color:#5e5e5e;max-width:20rem}
+@media (max-width:760px){.foot{height:auto;padding:3rem 1.5rem 6rem;display:grid;gap:2.5rem}.foot>*{position:static!important}.foot__bg{display:block}.foot__bar{justify-content:flex-start;flex-wrap:wrap;gap:1rem;padding:1rem 0}}
+</style>
+<footer class="foot">
+  <img class="foot__logo" src="assets/logo-footer.png" alt="Starfish Space">
+  <p class="note">Prototype. Photography, news items and the Disposal and Dynamic operation captions are placeholders.</p>
+  <ul class="foot__nav"><li><a href="#otter">Otter</a></li><li><a href="#technology">Technology</a></li><li><a href="#missions">Missions</a></li><li><a href="#top">Company</a></li><li><a href="#careers-h">Careers</a></li><li><a href="#top">News</a></li></ul>
+  <div class="foot__c">
+    <small>Contact</small><a href="mailto:hello@starfishspace.com">hello@starfishspace.com</a>
+    <small>Press</small><a href="mailto:press@starfishspace.com">press@starfishspace.com</a>
+    <small>Social</small><div><a href="https://www.linkedin.com/company/starfish-space">LinkedIn</a><a href="https://x.com/StarfishSpace">X (Twitter)</a></div>
+  </div>
+  <div class="foot__bg" aria-hidden="true" data-dither="field" data-preset="corner" data-anchor="bl" data-pointer="true" data-radius="50" data-reach=".15" data-activity=".05" data-pointer-activity="1.2" data-life="600" data-cell="18" data-color="#7f7f7f" data-host="footer" data-seed="8"></div>
+  <div class="foot__bar"><a href="#top">Privacy policy</a><span>&copy; 2027 Starfish Space. Seattle, WA</span></div>
+</footer>
+
+</div>
+
+<script src="../dist/starfish.core.min.js"></script>
+</body>
+</html>
