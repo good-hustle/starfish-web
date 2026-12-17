@@ -405,12 +405,24 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .tech__head p b{font-weight:400;color:#272727}
 .tech__head .btn{margin-top:3rem}
 .cards{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4375rem;margin:-14.125rem 4rem 0}
-.tc{position:relative}
-.tc__img{aspect-ratio:3/4;overflow:hidden;background:#151515}
+/* each card opens like the capabilities card: the image unrolls downward, the bottom crosshairs ride its edge, then the
+   headline fades in. Columns stagger by --d; on phones the cards stack and each opens on its own as it scrolls in. */
+.tc{position:relative;--d:0s;--ease:cubic-bezier(.75,0,.2,1)}
+.tc:nth-child(2){--d:.2s}.tc:nth-child(3){--d:.4s}
+.tc__img{aspect-ratio:3/4;overflow:hidden;background:#151515;clip-path:inset(0 0 100% 0);transition:clip-path 1.2s var(--d) var(--ease)}
 .tc__img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .tc:hover .tc__img img{transform:scale(1.04)}
-.tc h3{position:absolute;left:1.5rem;right:1.5rem;bottom:1.25rem;z-index:3;margin:0;font:400 1.75rem/1.24 var(--sans);color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.35);pointer-events:none}
-@media (max-width:760px){.tech__light{height:auto;padding-bottom:22rem}.tech__head{width:auto;padding:3rem calc(var(--frame) + 1.5rem) 0}.cards{grid-template-columns:1fr;margin:-18rem 1.5rem 0;gap:2.5rem}}
+.tc h3{position:absolute;left:2rem;top:1.75rem;z-index:3;margin:0;max-width:17rem;font:400 1.875rem/1.18 var(--sans);color:#fff;pointer-events:none;
+  opacity:0;transform:translateY(.75rem);transition:opacity .7s calc(var(--d) + .85s),transform .9s calc(var(--d) + .85s) cubic-bezier(.2,.7,.2,1)}
+.tc .xh--sm{z-index:4;background:var(--ink);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
+.tc .xh--l{left:.75rem}.tc .xh--r{left:calc(100% - .75rem)}
+.tc .xh--top{top:.75rem;opacity:0;transition:opacity .4s var(--d)}
+.tc .xh--bot{top:.75rem;transition:top 1.2s var(--d) var(--ease)}
+.tc.is-open .tc__img{clip-path:inset(0)}
+.tc.is-open .xh--top{opacity:1}
+.tc.is-open .xh--bot{top:calc(100% - .75rem)}
+.tc.is-open h3{opacity:1;transform:none}
+@media (max-width:760px){.tc{--d:0s}.tc h3{left:1.5rem;top:1.5rem;font-size:1.75rem}.tech__light{height:auto;padding-bottom:22rem}.tech__head{width:auto;padding:3rem calc(var(--frame) + 1.5rem) 0}.cards{grid-template-columns:1fr;margin:-18rem 1.5rem 0;gap:2.5rem}}
 </style>
 <section class="sec tech" id="technology" aria-labelledby="tech-h" data-frame>
   <div class="tech__light">
@@ -423,9 +435,9 @@ h1,h2,h3,p{margin:0;font-weight:400}
     </div>
   </div>
   <div class="cards">
-    <article class="tc"><div class="tc__img" id="tc0" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:28% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc0" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">No custom interface required</span></h3></article>
-    <article class="tc"><div class="tc__img" id="tc1" data-dither="reveal" data-style="flip" data-content="media" data-delay="350" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:55% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc1" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">When and where you need it</span></h3></article>
-    <article class="tc"><div class="tc__img" id="tc2" data-dither="reveal" data-style="flip" data-content="media" data-delay="700" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:88% 50%"></div><h3><span class="dm" data-dither="reveal" data-style="flip" data-trigger="with:#tc2" data-color="#0d0d0d" data-ink="#f4f2ef" data-dir="x">Affordable by design</span></h3></article>
+    <article class="tc" data-open><div class="tc__img" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:28% 50%"></div><i class="xh xh--sm xh--top xh--l"></i><i class="xh xh--sm xh--top xh--r"></i><i class="xh xh--sm xh--bot xh--l"></i><i class="xh xh--sm xh--bot xh--r"></i><h3>No custom interface required</h3></article>
+    <article class="tc" data-open><div class="tc__img" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:55% 50%"></div><i class="xh xh--sm xh--top xh--l"></i><i class="xh xh--sm xh--top xh--r"></i><i class="xh xh--sm xh--bot xh--l"></i><i class="xh xh--sm xh--bot xh--r"></i><h3>When and where you need it</h3></article>
+    <article class="tc" data-open><div class="tc__img" data-ascii-block><img src="assets/placeholder.jpg" alt="" style="object-position:88% 50%"></div><i class="xh xh--sm xh--top xh--l"></i><i class="xh xh--sm xh--top xh--r"></i><i class="xh xh--sm xh--bot xh--l"></i><i class="xh xh--sm xh--bot xh--r"></i><h3>Affordable by design</h3></article>
   </div>
 </section>
 
