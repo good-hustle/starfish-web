@@ -142,10 +142,10 @@ a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
 
 /* ---------- Vision card ([data-open]): same opening as the capabilities card ---------- */
 .vcard .vcard__in{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.75,0,.2,1)}
-.vcard .xh--bot{transform:translateY(calc(0px - var(--ch)));transition:transform 1.2s cubic-bezier(.75,0,.2,1)}
+.vcard .xh--bot{opacity:0;transform:translateY(calc(0px - var(--ch)));transition:opacity .4s,transform 1.2s cubic-bezier(.75,0,.2,1)}
 .vcard .xh--top{opacity:0;transition:opacity .4s}
 .vcard>.vcard__body{opacity:0;transform:translateY(.75rem);transition:opacity .7s .85s,transform .9s .85s cubic-bezier(.2,.7,.2,1)}
 .vcard.is-open .vcard__in{clip-path:inset(0)}
-.vcard.is-open .xh--bot{transform:none}
+.vcard.is-open .xh--bot{opacity:1;transform:none}   /* all four crosshairs stay hidden until the card opens */
 .vcard.is-open .xh--top{opacity:1}
 .vcard.is-open>.vcard__body{opacity:1;transform:none}
