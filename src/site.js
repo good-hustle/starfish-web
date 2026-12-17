@@ -74,9 +74,11 @@
     root.querySelector("[data-next]").addEventListener("click", function () { show(i + 1); restart(); });
     tags.forEach(function (t) { t.addEventListener("click", function () { show(+t.dataset.tag); restart(); }); });
     /* clips: [data-clip] in the stage, one per slide. Each plays once, then the carousel moves on; while the pointer
-       is over the card the current clip loops instead. A new clip wipes in over the last (Dither no-cover flip). */
+       is over the card the current clip loops instead. A new clip comes in over the last: a Dither no-cover flip when the
+       clip has data-dither, otherwise a CSS cross-fade (data-duration ms, default 900) after which the last clip is let go. */
     var clips = [].slice.call(root.querySelectorAll("[data-clip]")), card = root.querySelector("[data-hold]"),
-        bars = root.querySelectorAll("[data-progress]"), live = false, onScreen = true, hold = false, raf = 0;
+        bars = root.querySelectorAll("[data-progress]"), live = false, onScreen = true, hold = false, raf = 0, fadeT = 0, fadeOff = null;
+    clips.forEach(function (c) { if (c.dataset.duration) c.style.setProperty("--clip-fade", (+c.dataset.duration || 900) + "ms"); });
     function vid(k) { return clips[k] && clips[k].querySelector("video"); }
     function tick() {
       raf = 0; var v = vid(i); if (!v) return;
@@ -98,8 +100,19 @@
       var c = clips[k], v = vid(k); if (v.preload === "none") v.preload = "auto";
       try { v.currentTime = 0; } catch (x) {}
       if (prev === c || e.detail.first) { clips.forEach(function (o) { o.classList.toggle("is-on", o === c); o.classList.remove("is-prev"); }); play(); return; }
+      clearTimeout(fadeT); if (fadeOff) fadeOff();
       clips.forEach(function (o) { o.classList.toggle("is-prev", o === prev); o.classList.toggle("is-on", o === c); });
-      if (window.Dither && !REDUCED && c.__dither) { v.style.clipPath = "inset(-30% 100% -30% -2px)"; Dither.replay(c); }
+      if (c.hasAttribute("data-dither")) {
+        if (window.Dither && !REDUCED && c.__dither) { v.style.clipPath = "inset(-30% 100% -30% -2px)"; Dither.replay(c); }
+      } else {
+        /* let the last clip go once the new one is fully in (it drops out instantly underneath); the timeout covers a
+           transition that never runs (reduced motion, hidden tab) */
+        var te = function (ev) { if (ev.target === c && ev.propertyName === "opacity") done(); },
+            done = function () { fadeOff(); clips.forEach(function (o) { o.classList.remove("is-prev"); }); };
+        fadeOff = function () { clearTimeout(fadeT); c.removeEventListener("transitionend", te); fadeOff = null; };
+        c.addEventListener("transitionend", te);
+        fadeT = setTimeout(done, REDUCED ? 0 : (+c.dataset.duration || 900) + 1500);
+      }
       play();
     }
     root.addEventListener("carousel:show", swap);

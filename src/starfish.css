@@ -107,9 +107,14 @@ a.is-hot .nfx-fr,a:focus-visible .nfx-fr{left:-.55rem;right:-.55rem;opacity:1}
 .fb-c.is-run::after{content:attr(data-g);position:absolute;left:-.2em;right:-.2em;top:0;text-align:center;color:var(--ink,#f4f2ef)}
 
 /* ---------- Capability carousel ([data-carousel]) ---------- */
-/* one clip per capability: the active clip sits on top; a new one wipes in over the last */
+/* one clip per capability: the active clip sits on top; a new one comes in over the last, with a dither wipe when the
+   clip carries data-dither, otherwise a cross-fade (data-duration ms on the clip, default 900) */
 [data-clip]{visibility:hidden}
 [data-clip].is-prev{visibility:visible;z-index:1}[data-clip].is-on{visibility:visible;z-index:2}
+[data-clip]:not([data-dither]){opacity:0}
+[data-clip]:not([data-dither]).is-prev{opacity:1}
+[data-clip]:not([data-dither]).is-on{opacity:1;transition:opacity var(--clip-fade,900ms) ease}
+@media (prefers-reduced-motion:reduce){[data-clip]{transition:none!important}}
 .slide{opacity:0;transform:translateY(.75rem);transition:opacity .6s,transform .6s;pointer-events:none}
 .slide.is-active{opacity:1;transform:none;pointer-events:auto;transition:opacity .6s .25s,transform .6s .25s}
 /* index: one segment per capability */

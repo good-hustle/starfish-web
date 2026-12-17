@@ -365,9 +365,9 @@ h1,h2,h3,p{margin:0;font-weight:400}
 </style>
 <section class="sec caps" aria-label="What Otter does" data-carousel data-frame>
   <div class="caps__stage" aria-hidden="true">
-    <div class="caps__clip" data-clip="0" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="auto" poster="assets/cap-life.jpg" src="assets/cap-life.mp4"></video></div>
-    <div class="caps__clip" data-clip="1" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-disposal.jpg" src="assets/cap-disposal.mp4"></video></div>
-    <div class="caps__clip" data-clip="2" data-dither="reveal" data-style="flip" data-cover="none" data-trigger="manual" data-ink="#0d0d0d" data-dir="x" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-dso.jpg" src="assets/cap-dso.mp4"></video></div>
+    <div class="caps__clip" data-clip="0" data-duration="900"><video muted playsinline preload="auto" poster="assets/cap-life.jpg" src="assets/cap-life.mp4"></video></div>
+    <div class="caps__clip" data-clip="1" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-disposal.jpg" src="assets/cap-disposal.mp4"></video></div>
+    <div class="caps__clip" data-clip="2" data-duration="900"><video muted playsinline preload="none" poster="assets/cap-dso.jpg" src="assets/cap-dso.mp4"></video></div>
   </div>
   <p class="caps__ph" aria-hidden="true">Placeholder footage</p>
   <div class="card" data-open data-hold>
@@ -514,6 +514,11 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .vision{height:44.125rem;overflow:hidden;border-top:1px solid var(--line)}
 .vision .label{top:.875rem;color:#d9d9d9}
 .vision__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+/* the image unrolls top to bottom like the panels (data-open on the wrapper: a target clipped to nothing never reports
+   as visible, so the clip sits on the image inside); the card opens once it has finished */
+.vision__media{position:absolute;inset:0}
+.vision__media .vision__img{clip-path:inset(0 0 100% 0);transition:clip-path 1.2s cubic-bezier(.75,0,.2,1)}
+.vision__media.is-open .vision__img{clip-path:inset(0)}
 .vcard{position:absolute;right:3.875rem;top:2.875rem;width:30.125rem;--ch:38.66rem;height:var(--ch);z-index:3;--ease:cubic-bezier(.75,0,.2,1)}
 .vcard__in{position:absolute;inset:0;border:1px solid rgba(127,127,127,.5)}
 .vcard__body{position:relative;padding:2.3rem 2.1rem;height:100%}
@@ -523,10 +528,10 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .vcard .btn{position:absolute;left:2.1rem;bottom:2.4rem}
 @media (max-width:760px){.vision{height:auto;padding:20rem 0 2rem}.vcard{position:relative;right:auto;top:auto;width:auto;margin:0 1rem;--ch:30rem}}
 </style>
-<section class="sec vision" id="vision" aria-labelledby="vision-h" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-frame>
-  <img class="vision__img" src="assets/placeholder.jpg" alt="" aria-hidden="true" data-dither-ink>
+<section class="sec vision" id="vision" aria-labelledby="vision-h" data-frame>
+  <div class="vision__media" id="vision-img" aria-hidden="true" data-open><img class="vision__img" src="assets/placeholder.jpg" alt=""></div>
   <div class="label">Vision<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="23" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="61" style="width:10.4375rem"></span></div>
-  <div class="vcard" id="vcard" data-open="after:#vision">
+  <div class="vcard" id="vcard" data-open="after:#vision-img">
     <div class="vcard__in glass"></div>
     <i class="xh xh--sm xh--top" style="left:0;top:0"></i><i class="xh xh--sm xh--top" style="left:100%;top:0"></i><i class="xh xh--sm xh--bot" style="left:0;top:100%"></i><i class="xh xh--sm xh--bot" style="left:100%;top:100%"></i>
     <div class="vcard__body">
