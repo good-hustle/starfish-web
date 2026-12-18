@@ -38,7 +38,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 /* Crosshair glyph, centred on a grid intersection */
 .xh{position:absolute;width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;z-index:6;pointer-events:none;background:url(assets/crosshair.svg) center/contain no-repeat}
 .xh--fixed{position:fixed;z-index:45;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;   /* above section curtains (.sframe 40), below the nav (50) */
-  background:var(--orange);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat;transition:background-color .15s ease}
+  background:var(--orange);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat;transition:background-color .5s ease}
 .xh--fixed.is-past{background-color:var(--cyan)}   /* past the hero (data-past) */
 .xh--line{background:var(--line);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
 @media (max-width:760px){.xh--fixed{display:none}}
