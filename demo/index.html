@@ -227,7 +227,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
   .why .why__p2{left:auto;right:calc(var(--frame) + 2rem);width:min(41rem,calc(50vw - 3rem))}
   .foot .foot__c{left:auto;right:calc(var(--frame) + 2rem)}
 }
-.hero__glyph{position:absolute;left:calc(50% - .84375rem);bottom:calc(var(--pb) - .84375rem);width:1.6875rem;height:1.6875rem;z-index:6}
+.hero [data-line-xh]{width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem}   /* same size as the fixed orange corner crosshairs */
 .scrollcue{position:absolute;left:50%;bottom:.75rem;width:1.125rem;height:1.34rem;margin-left:-.5625rem;z-index:7}
 .scrollcue span{position:absolute;left:0;width:47.4%;height:20%;border-radius:0 0 999px 999px;background:var(--ink);animation:cue 1.6s infinite}
 .scrollcue span:nth-child(even){left:52.6%}
@@ -241,7 +241,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
   .hero__h{position:relative;left:auto;top:auto;padding:0 1.5rem 1.5rem;font-size:3.2rem}
   .hero__panel{position:relative;left:auto;top:auto;padding:1.5rem 1.5rem 2rem}
-  .hero__ctas{position:static;margin-top:1.5rem;flex-wrap:wrap}.hero__glyph,.hero .xh{display:none}
+  .hero__ctas{position:static;margin-top:1.5rem;flex-wrap:wrap}.hero .xh{display:none}
   .hero::after{height:70%}
 }
 </style>
@@ -257,7 +257,6 @@ h1,h2,h3,p{margin:0;font-weight:400}
       <a data-dither-ink class="btn btn--short" href="#otter"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Watch Otter Dock</span><i class="tri"></i></a>
     </div>
   </div>
-  <span class="hero__glyph" aria-hidden="true" data-dither="glyph" data-trigger="from:#hero-panel" data-delay="0" data-idle="700" data-burst="2600" data-pattern="1,0,0,1, 0,.5,.5,0, .5,0,0,1, 0,1,.5,0" data-color="#f4f2ef"></span>
   <div class="rule hero__rule" data-line-rule style="bottom:var(--pb)"></div>
   <i class="xh xh--line" data-line-xh style="left:var(--frame);top:calc(100% - var(--pb))"></i><i class="xh xh--line" data-line-xh style="left:calc(100% - var(--frame));top:calc(100% - var(--pb))"></i>
   <div class="scrollcue" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
