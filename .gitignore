@@ -1,2 +1,5 @@
 node_modules/
 .DS_Store
+
+# Cover-page inspiration images: third-party, kept local only
+demo/assets/inspo/

@@ -13,9 +13,10 @@ img{display:block;max-width:100%}
 .cover{max-width:1200px;margin:0 auto;padding:64px 32px}
 .eyebrow{margin:0;font-size:18px;color:#9a9a9a}
 h1{margin:8px 0 48px;font-size:96px;line-height:1;font-weight:600;letter-spacing:-.02em}
-/* Inspiration images: add or remove <img>s freely; the grid reflows. */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+/* Inspiration images: laid out for five (two wide on top, three below; on phones one wide, then pairs). */
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.grid img{grid-column:span 2;width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+.grid img:nth-child(-n+2){grid-column:span 3;aspect-ratio:16/9}   /* two wide on top, three below */
 .btn{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:18px 32px;border-radius:10px;background:#fff;color:#111;font-size:20px;font-weight:500;text-decoration:none;transition:background .2s}
 .btn svg{width:20px;height:20px;transition:transform .2s}
 .btn:hover{background:#ddd}.btn:hover svg{transform:translateX(3px)}
@@ -24,6 +25,8 @@ h1{margin:8px 0 48px;font-size:96px;line-height:1;font-weight:600;letter-spacing
   .cover{padding:40px 20px}
   h1{font-size:60px;margin-bottom:28px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .grid img,.grid img:nth-child(-n+2){grid-column:auto;aspect-ratio:4/3}
+  .grid img:first-child{grid-column:span 2;aspect-ratio:16/9}
 }
 </style>
 </head>
@@ -32,14 +35,13 @@ h1{margin:8px 0 48px;font-size:96px;line-height:1;font-weight:600;letter-spacing
   <p class="eyebrow">Starfish Website</p>
   <h1>Concept 1</h1>
 
-  <!-- Inspiration images: replace each src with the real image (assets/inspo/01.jpg …). Stand-ins for now. -->
+  <!-- Inspiration images (assets/inspo/). Five: two wide on top, three below. -->
   <div class="grid">
-    <img src="assets/cap-dso.jpg" alt="">
-    <img src="assets/needmore.jpg" alt="">
-    <img src="assets/cap-life.jpg" alt="">
-    <img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%">
-    <img src="assets/cap-disposal.jpg" alt="">
-    <img src="assets/placeholder.jpg" alt="" style="object-position:80% 50%">
+    <img src="assets/inspo/01.webp" alt="">
+    <img src="assets/inspo/02.webp" alt="">
+    <img src="assets/inspo/03.gif" alt="">
+    <img src="assets/inspo/04.webp" alt="">
+    <img src="assets/inspo/05.webp" alt="">
   </div>
 
   <a class="btn" href="index.html">View<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
