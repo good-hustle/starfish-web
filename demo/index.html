@@ -128,8 +128,8 @@ h1,h2,h3,p{margin:0;font-weight:400}
    Tab width 51.625rem (half 25.8125), height 3.6875rem, strip .3125rem, curve radius 1rem.
    (mask-position %: a layer w wide at "calc(50% + o)" has its left edge at W/2 - w/2 + o.) */
 .navbar{position:fixed;inset:0 0 auto;z-index:50;height:3.6875rem;pointer-events:none}
-/* Plain floating glass rectangle, 2px corners (the notch shape is gone). */
-.nav{pointer-events:auto;position:absolute;top:.3125rem;left:50%;transform:translateX(-50%);width:51.625rem;height:calc(100% - .3125rem);display:flex;align-items:center;justify-content:space-between;padding:0 1.6rem 0 1.5rem;border-radius:2px;background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}
+/* Plain floating glass rectangle, 6px corners (the notch shape is gone). */
+.nav{pointer-events:auto;position:absolute;top:.3125rem;left:50%;transform:translateX(-50%);width:51.625rem;height:calc(100% - .3125rem);display:flex;align-items:center;justify-content:space-between;padding:0 1.6rem 0 1.5rem;border-radius:6px;background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}
 .nav__logo{display:flex;align-items:center;gap:.7rem}
 .nav__logo img{height:1.35rem;width:auto}
 .nav__links{display:flex;gap:2.2rem;margin-left:auto;margin-right:3.4rem;font-size:1rem}
