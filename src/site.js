@@ -551,8 +551,28 @@
     if (window.IntersectionObserver) new IntersectionObserver(function (en) { inView = en[0].isIntersecting; }).observe(k);
   }
 
+  /* ---------- Past a section ([data-past="#id"], optional data-past-at, default .5): adds .is-past while #id's bottom
+     is above that fraction of the screen height (the hero mostly scrolled away); CSS does the change. Measured
+     on scroll and resize. ---------- */
+  function past() {
+    var els = [].slice.call(document.querySelectorAll("[data-past]")).map(function (el) {
+      return { el: el, t: document.querySelector(el.getAttribute("data-past")), at: parseFloat(el.getAttribute("data-past-at")) };
+    }).filter(function (o) { return o.t; });
+    if (!els.length) return;
+    var queued = false;
+    function check() {
+      queued = false;
+      els.forEach(function (o) {
+        var at = isNaN(o.at) ? .5 : o.at;
+        o.el.classList.toggle("is-past", o.t.getBoundingClientRect().bottom < innerHeight * at);
+      });
+    }
+    function q() { if (!queued) { queued = true; requestAnimationFrame(check); } }
+    addEventListener("scroll", q, { passive: true }); addEventListener("resize", q); check();
+  }
+
   function init() {
-    heroWipe(); sectionFrames(); flapboards(); heroLine(); navShape(); navFx(); intro(); menu(); reveals(); opens(); videos();
+    heroWipe(); sectionFrames(); flapboards(); heroLine(); navShape(); navFx(); intro(); past(); menu(); reveals(); opens(); videos();
     document.querySelectorAll("[data-carousel]").forEach(carousel);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();

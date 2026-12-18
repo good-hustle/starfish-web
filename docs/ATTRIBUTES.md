@@ -115,6 +115,7 @@ Defaults in **bold** are the locked settings (see the effects spec in the Starfi
 | `data-flapboard="from:#id"` | text | Split-flap text, `data-delay` ms after `#id` starts. |
 | `data-intro` | overlay | Hero intro: crosshairs split from the centre and open a frame onto the page, then it fires `dither:revealed` (the hero video waits with `data-wait="#<its id>"`). Needs a `[data-intro-frame]` child. Skipped for reduced motion or when the page loads scrolled down. |
 | `data-intro-xh` | crosshair | Rides a corner of the intro frame while it opens (fixed screen-corner crosshairs). |
+| `data-past="#id"` | element | Adds `.is-past` while `#id`'s bottom edge is above **0.5** of the screen height (`data-past-at`, 0..1), so CSS can restyle it once that section has mostly scrolled away (the fixed crosshairs turn cyan past the hero). |
 | `data-nav="from:#id"` | navbar | Held above the screen (`html.nav-wait`) until `#id` starts (the hero's glass panel), or the visitor scrolls. |
 | `data-nav-shape` | navbar background | Cut to one glass outline: strip plus centred tab, rebuilt on resize. |
 | `data-line="from:#id"` | hero | Its `[data-line-rule]` draws out from the centre and its `[data-line-xh]` crosshairs appear when `#id` (the headline) starts. |

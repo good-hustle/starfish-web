@@ -37,7 +37,9 @@ h1,h2,h3,p{margin:0;font-weight:400}
 .rule{position:absolute;left:var(--frame);right:var(--frame);height:1px;background:var(--line);z-index:4}
 /* Crosshair glyph, centred on a grid intersection */
 .xh{position:absolute;width:2.5rem;height:2.5rem;margin:-1.25rem 0 0 -1.25rem;z-index:6;pointer-events:none;background:url(assets/crosshair.svg) center/contain no-repeat}
-.xh--fixed{position:fixed;z-index:45}   /* above section curtains (.sframe 40), below the nav (50) */
+.xh--fixed{position:fixed;z-index:45;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;   /* above section curtains (.sframe 40), below the nav (50) */
+  background:var(--orange);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat;transition:background-color .5s ease}
+.xh--fixed.is-past{background-color:var(--cyan)}   /* past the hero (data-past) */
 .xh--line{background:var(--line);-webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
 @media (max-width:760px){.xh--fixed{display:none}}
 .xh--sm{width:1.125rem;height:1.125rem;margin:-.5625rem 0 0 -.5625rem}
@@ -195,8 +197,8 @@ h1,h2,h3,p{margin:0;font-weight:400}
 </div>
 
 <!-- Fixed screen-corner crosshairs: stay put while the page scrolls beneath -->
-<i class="xh xh--fixed" data-intro-xh style="left:var(--frame);top:3.75rem" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh style="left:calc(100% - var(--frame));top:3.75rem" aria-hidden="true"></i>
-<i class="xh xh--fixed" data-intro-xh style="left:var(--frame);top:calc(100vh - 2.75rem)" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh style="left:calc(100% - var(--frame));top:calc(100vh - 2.75rem)" aria-hidden="true"></i>
+<i class="xh xh--fixed" data-intro-xh data-past="#top" style="left:var(--frame);top:3.75rem" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh data-past="#top" style="left:calc(100% - var(--frame));top:3.75rem" aria-hidden="true"></i>
+<i class="xh xh--fixed" data-intro-xh data-past="#top" style="left:var(--frame);top:calc(100vh - 2.75rem)" aria-hidden="true"></i><i class="xh xh--fixed" data-intro-xh data-past="#top" style="left:calc(100% - var(--frame));top:calc(100vh - 2.75rem)" aria-hidden="true"></i>
 
 <!-- Intro: the corner crosshairs split from the centre, vertically then horizontally, opening a frame onto the page
      (site.js intro()). Everything outside the frame stays black until it has opened. -->
