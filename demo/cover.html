@@ -5,96 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Starfish Website · Concept 1</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* Cover page for client presentations. Same tokens and fluid root size as the prototype (index.html). */
-:root{color-scheme:dark;--bg:#0d0d0d;--ink:#f4f2ef;--grey:#7f7f7f;--line:rgba(127,127,127,.32);--orange:#ff7900;
-  --frame:2rem;--sans:"Geist",ui-sans-serif,system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--ease:cubic-bezier(.75,0,.2,1)}
-html{font-size:clamp(11px,calc(100vw / 90),18px)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.44 var(--sans);-webkit-font-smoothing:antialiased}
+/* Cover page for client presentations. Deliberately neutral: none of the concept's styling. */
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#111;font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-h1,p{margin:0;font-weight:400}
-
-/* frame: two full-height rules and a top rule, crosshairs where they meet */
-.cover{position:relative;min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);
-  gap:4rem;padding:7.5rem calc(var(--frame) + 3rem) 4rem}
-.cover::before,.cover::after{content:"";position:absolute;top:0;bottom:0;width:1px;background:var(--line);pointer-events:none}
-.cover::before{left:var(--frame)}.cover::after{right:var(--frame)}
-.rule{position:absolute;left:var(--frame);right:var(--frame);top:4.5rem;height:1px;background:var(--line)}
-.xh{position:absolute;width:1.75rem;height:1.75rem;margin:-.875rem 0 0 -.875rem;background:var(--orange);pointer-events:none;
-  -webkit-mask:url(assets/crosshair.svg) center/contain no-repeat;mask:url(assets/crosshair.svg) center/contain no-repeat}
-.xh--sm{width:1.125rem;height:1.125rem;margin:-.5625rem 0 0 -.5625rem;background:var(--ink)}
-
-.top{position:absolute;left:calc(var(--frame) + 1.5rem);right:calc(var(--frame) + 1.5rem);top:0;height:4.5rem;display:flex;align-items:center;justify-content:space-between;
-  font:400 .875rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-.top img{width:9.5rem}
-
-/* left: title block, button at the bottom */
-.intro{display:flex;flex-direction:column;justify-content:space-between;gap:3rem}
-.kicker{font:400 1rem/1.24 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--orange)}
-h1{margin-top:1.5rem;font:400 5.5rem/.94 var(--sans);letter-spacing:-.03em}
-.btn{display:flex;align-items:flex-end;justify-content:space-between;width:14.0625rem;height:5rem;padding:.875rem;border-radius:2px;
-  font:500 1rem/1 var(--sans);background:var(--ink);color:#0d0d0d;transition:background .3s,color .3s}
-.btn i{width:.75rem;height:.75rem;background:var(--orange);clip-path:polygon(0 0,100% 0,100% 100%);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.btn:hover{background:var(--orange)}.btn:hover i{background:#0d0d0d;transform:translate(.15rem,-.15rem)}
-.btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
-/* right: inspiration grid. Add or remove <figure>s freely; the grid reflows. */
-.grid{position:relative;align-self:center;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-.grid figure{position:relative;margin:0;aspect-ratio:4/5;overflow:hidden;background:#151515}
-.grid img{width:100%;height:100%;object-fit:cover}
-.grid figcaption{position:absolute;left:.75rem;top:.6rem;font:400 .75rem/1 var(--mono);letter-spacing:.06em;color:rgba(244,242,239,.8);mix-blend-mode:difference}
-.grid>.xh--sm:nth-of-type(1){left:-.5rem;top:-.5rem}.grid>.xh--sm:nth-of-type(2){left:calc(100% + .5rem);top:-.5rem}
-.grid>.xh--sm:nth-of-type(3){left:-.5rem;top:calc(100% + .5rem)}.grid>.xh--sm:nth-of-type(4){left:calc(100% + .5rem);top:calc(100% + .5rem)}
-
-/* entrance: title rises, tiles unroll top to bottom one after another (like the prototype's panels) */
-.rise{opacity:0;transform:translateY(.75rem);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
-.rise--2{animation-delay:.15s}.rise--3{animation-delay:.9s}
-@keyframes rise{to{opacity:1;transform:none}}
-.grid figure{clip-path:inset(0 0 100% 0);animation:unroll 1.1s var(--ease) forwards;animation-delay:calc(.25s + var(--i,0) * .09s)}
-@keyframes unroll{to{clip-path:inset(0)}}
-@media (prefers-reduced-motion:reduce){.rise,.grid figure{animation:none;opacity:1;transform:none;clip-path:none}}
-
-@media (max-width:990px){h1{font-size:4.5rem}.cover{grid-template-columns:1fr;gap:3rem}.intro{flex-direction:row;align-items:flex-end}}
+.cover{max-width:1200px;margin:0 auto;padding:64px 32px}
+.eyebrow{margin:0;font-size:18px;color:#666}
+h1{margin:8px 0 40px;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
+/* Inspiration images: add or remove <img>s freely; the grid reflows. */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
+.btn{display:inline-block;margin-top:40px;padding:12px 32px;border-radius:999px;background:#111;color:#fff;font-size:16px;font-weight:500;text-decoration:none}
+.btn:hover{background:#333}
+.btn:focus-visible{outline:2px solid #111;outline-offset:3px}
 @media (max-width:760px){
-  html{font-size:16px}:root{--frame:1rem}
-  .cover{grid-template-columns:1fr;gap:2.5rem;padding:6rem calc(var(--frame) + 1.25rem) 3rem}
-  .top{left:calc(var(--frame) + 1rem);right:calc(var(--frame) + 1rem);height:4rem}.rule{top:4rem}.top span{display:none}
-  h1{font-size:3.25rem}
-  .intro{flex-direction:column;align-items:stretch;gap:2rem}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.625rem}
-  .btn{width:100%}
+  .cover{padding:40px 20px}
+  h1{font-size:40px;margin-bottom:28px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 </style>
 </head>
 <body>
 <main class="cover">
-  <div class="rule" aria-hidden="true"></div>
-  <i class="xh" style="left:var(--frame);top:4.5rem" aria-hidden="true"></i><i class="xh" style="left:calc(100% - var(--frame));top:4.5rem" aria-hidden="true"></i>
-  <div class="top"><img src="assets/logo-word.png" alt="Starfish Space"><span>Client presentation</span></div>
-
-  <div class="intro">
-    <div>
-      <p class="kicker rise">Concept 1</p>
-      <h1 class="rise rise--2">Starfish<br>Website</h1>
-    </div>
-    <a class="btn rise rise--3" href="index.html"><span>View</span><i></i></a>
-  </div>
+  <p class="eyebrow">Starfish Website</p>
+  <h1>Concept 1</h1>
 
   <!-- Inspiration images: replace each src with the real image (assets/inspo/01.jpg …). Stand-ins for now. -->
-  <div class="grid" aria-label="Inspiration">
-    <figure style="--i:0"><img src="assets/cap-dso.jpg" alt="" style="object-position:40% 50%"><figcaption>01</figcaption></figure>
-    <figure style="--i:1"><img src="assets/needmore.jpg" alt="" style="object-position:50% 50%"><figcaption>02</figcaption></figure>
-    <figure style="--i:2"><img src="assets/cap-life.jpg" alt="" style="object-position:60% 50%"><figcaption>03</figcaption></figure>
-    <figure style="--i:3"><img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%"><figcaption>04</figcaption></figure>
-    <figure style="--i:4"><img src="assets/cap-disposal.jpg" alt="" style="object-position:50% 50%"><figcaption>05</figcaption></figure>
-    <figure style="--i:5"><img src="assets/placeholder.jpg" alt="" style="object-position:80% 50%"><figcaption>06</figcaption></figure>
-    <i class="xh xh--sm" aria-hidden="true"></i><i class="xh xh--sm" aria-hidden="true"></i><i class="xh xh--sm" aria-hidden="true"></i><i class="xh xh--sm" aria-hidden="true"></i>
+  <div class="grid">
+    <img src="assets/cap-dso.jpg" alt="">
+    <img src="assets/needmore.jpg" alt="">
+    <img src="assets/cap-life.jpg" alt="">
+    <img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%">
+    <img src="assets/cap-disposal.jpg" alt="">
+    <img src="assets/placeholder.jpg" alt="" style="object-position:80% 50%">
   </div>
+
+  <a class="btn" href="index.html">View</a>
 </main>
 </body>
 </html>
