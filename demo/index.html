@@ -520,7 +520,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 <style>
 .vision{height:44.125rem;overflow:hidden;border-top:1px solid var(--line)}
 .vision .label{top:.875rem;color:#d9d9d9}
-.vision__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.vision__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%}
 /* the image unrolls top to bottom like the panels (data-open on the wrapper: a target clipped to nothing never reports
    as visible, so the clip sits on the image inside); the card opens once it has finished */
 .vision__media{position:absolute;inset:0}
@@ -536,7 +536,7 @@ h1,h2,h3,p{margin:0;font-weight:400}
 @media (max-width:760px){.vision{height:auto;padding:20rem 0 2rem}.vcard{position:relative;right:auto;top:auto;width:auto;margin:0 1rem;--ch:30rem}}
 </style>
 <section class="sec vision" id="vision" aria-labelledby="vision-h" data-frame>
-  <div class="vision__media" id="vision-img" aria-hidden="true" data-open><img class="vision__img" src="assets/placeholder.jpg" alt=""></div>
+  <div class="vision__media" id="vision-img" aria-hidden="true" data-open><img class="vision__img" src="assets/vision.webp" alt=""></div>
   <div class="label">Vision<span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="23" style="width:4.4375rem"></span><span class="strip" data-dither="glyph" data-shape="strip" data-cell="13" data-flips="5" data-flipms="65" data-idle="1600" data-burst="6500" data-color="#d9d9d9" data-seed="61" style="width:10.4375rem"></span></div>
   <div class="vcard" id="vcard" data-open="after:#vision-img">
     <div class="vcard__in glass"></div>
