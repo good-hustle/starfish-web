@@ -8,17 +8,18 @@
 <style>
 /* Cover page for client presentations. Deliberately neutral: none of the concept's styling. */
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#111;font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#111;color:#f2f2f2;font:400 16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 .cover{max-width:1200px;margin:0 auto;padding:64px 32px}
-.eyebrow{margin:0;font-size:18px;color:#666}
+.eyebrow{margin:0;font-size:18px;color:#9a9a9a}
 h1{margin:8px 0 40px;font-size:56px;line-height:1.05;font-weight:600;letter-spacing:-.02em}
 /* Inspiration images: add or remove <img>s freely; the grid reflows. */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#eee}
-.btn{display:inline-block;margin-top:40px;padding:12px 32px;border-radius:999px;background:#111;color:#fff;font-size:16px;font-weight:500;text-decoration:none}
-.btn:hover{background:#333}
-.btn:focus-visible{outline:2px solid #111;outline-offset:3px}
+.grid img{width:100%;aspect-ratio:4/3;object-fit:cover;background:#222}
+.btn{display:inline-flex;align-items:center;gap:12px;margin-top:40px;padding:18px 32px;border-radius:10px;background:#fff;color:#111;font-size:20px;font-weight:500;text-decoration:none;transition:background .2s}
+.btn svg{width:20px;height:20px;transition:transform .2s}
+.btn:hover{background:#ddd}.btn:hover svg{transform:translateX(3px)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (max-width:760px){
   .cover{padding:40px 20px}
   h1{font-size:40px;margin-bottom:28px}
@@ -41,7 +42,7 @@ h1{margin:8px 0 40px;font-size:56px;line-height:1.05;font-weight:600;letter-spac
     <img src="assets/placeholder.jpg" alt="" style="object-position:80% 50%">
   </div>
 
-  <a class="btn" href="index.html">View</a>
+  <a class="btn" href="index.html">View<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
 </main>
 </body>
 </html>
