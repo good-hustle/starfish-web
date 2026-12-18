@@ -128,34 +128,17 @@ h1,h2,h3,p{margin:0;font-weight:400}
    Tab width 51.625rem (half 25.8125), height 3.6875rem, strip .3125rem, curve radius 1rem.
    (mask-position %: a layer w wide at "calc(50% + o)" has its left edge at W/2 - w/2 + o.) */
 .navbar{position:fixed;inset:0 0 auto;z-index:50;height:3.6875rem;pointer-events:none}
-.navbar__bg{position:absolute;inset:0;background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px);
-  --k:linear-gradient(#000,#000);
-  -webkit-mask:
-    var(--k) 0 0/100% .3125rem no-repeat,
-    var(--k) 50% 0/51.625rem calc(100% - 1rem) no-repeat,
-    var(--k) 50% 100%/49.625rem 1rem no-repeat,
-    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% - 24.8125rem) 100%/2rem 2rem no-repeat,
-    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% + 24.8125rem) 100%/2rem 2rem no-repeat,
-    radial-gradient(circle at 0 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% - 26.3125rem) 0/1rem 1.3125rem no-repeat,
-    radial-gradient(circle at 100% 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% + 26.3125rem) 0/1rem 1.3125rem no-repeat;
-  mask:
-    var(--k) 0 0/100% .3125rem no-repeat,
-    var(--k) 50% 0/51.625rem calc(100% - 1rem) no-repeat,
-    var(--k) 50% 100%/49.625rem 1rem no-repeat,
-    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% - 24.8125rem) 100%/2rem 2rem no-repeat,
-    radial-gradient(circle at 50% 50%,#000 1rem,transparent calc(1rem + .5px)) calc(50% + 24.8125rem) 100%/2rem 2rem no-repeat,
-    radial-gradient(circle at 0 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% - 26.3125rem) 0/1rem 1.3125rem no-repeat,
-    radial-gradient(circle at 100% 100%,transparent 1rem,#000 calc(1rem + .5px)) calc(50% + 26.3125rem) 0/1rem 1.3125rem no-repeat}
-.nav{pointer-events:auto;position:absolute;top:0;left:50%;transform:translateX(-50%);width:51.625rem;height:100%;display:flex;align-items:center;justify-content:space-between;padding:.3rem 1.6rem 0 1.5rem;border-radius:0 0 1rem 1rem}
+/* Plain floating glass rectangle, 2px corners (the notch shape is gone). */
+.nav{pointer-events:auto;position:absolute;top:.3125rem;left:50%;transform:translateX(-50%);width:51.625rem;height:calc(100% - .3125rem);display:flex;align-items:center;justify-content:space-between;padding:0 1.6rem 0 1.5rem;border-radius:2px;background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}
 .nav__logo{display:flex;align-items:center;gap:.7rem}
 .nav__logo img{height:1.35rem;width:auto}
 .nav__links{display:flex;gap:2.2rem;margin-left:auto;margin-right:3.4rem;font-size:1rem}
 .nav__links a{position:relative}
 .nav__menu{width:1.875rem;height:1rem;display:grid;align-content:space-between;background:none;border:0;padding:0;cursor:pointer}
 .nav__menu span{height:1px;background:var(--ink)}
-@media (max-width:760px){.navbar__bg{display:none}.nav{width:calc(100% - 2rem);background:var(--glass);backdrop-filter:blur(38px);-webkit-backdrop-filter:blur(38px)}.nav__links{display:none}}
+@media (max-width:760px){.nav{width:calc(100% - 2rem)}.nav__links{display:none}}
 </style>
-<div class="navbar" data-nav="from:#hero-panel"><div class="navbar__bg" aria-hidden="true" data-nav-shape></div>
+<div class="navbar" data-nav="from:#hero-panel">
 <nav class="nav" aria-label="Main">
   <a class="nav__logo" href="#top" aria-label="Starfish Space home: reload page" data-reload><img src="assets/logo-word.png" alt="Starfish Space"></a>
   <div class="nav__links"><a href="#otter" data-navfx="frame">Otter</a><a href="#technology" data-navfx="frame">Technology</a><a href="#missions" data-navfx="frame">Missions</a></div>
