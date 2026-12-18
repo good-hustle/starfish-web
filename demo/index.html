@@ -493,6 +493,29 @@ h1,h2,h3,p{margin:0;font-weight:400}
   </div>
 </section>
 
+<!-- ============ News ============ -->
+<style>
+.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--frame);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ni{display:flex;gap:1.125rem;padding:.75rem .7rem .75rem .7rem}
+.ni+.ni{border-left:1px solid var(--line)}
+.ni__img{width:7.9375rem;height:7.9375rem;flex:none;overflow:hidden}
+.ni__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ni:hover .ni__img img{transform:scale(1.08)}
+.ni div:last-child{display:flex;flex-direction:column;justify-content:space-between;padding:.45rem 0}
+.ni h3{font:400 1.125rem/1.36 var(--sans);color:#a3a3a3;transition:color .3s}
+.ni:hover h3{color:var(--ink)}
+.ni span{font:400 1rem/1.36 var(--mono);color:#a3a3a3}
+.ni span::after{content:" \2197";color:var(--orange)}
+@media (max-width:760px){.news{grid-template-columns:1fr}.ni+.ni{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="sec" aria-label="News" data-frame>
+  <div class="news">
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="0"><img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="120"><img src="assets/placeholder.jpg" alt="" style="object-position:60% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="240"><img src="assets/placeholder.jpg" alt="" style="object-position:85% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
+  </div>
+</section>
+
 <!-- ============ Vision ============ -->
 <style>
 .vision{height:44.125rem;overflow:hidden;border-top:1px solid var(--line)}
@@ -524,29 +547,6 @@ h1,h2,h3,p{margin:0;font-weight:400}
       <img class="vcard__mark" src="assets/logo-icon.png" alt="">
       <a class="btn" href="#vision-h"><span class="btn__fx" data-dither="hover" data-style="wipe" data-color="#ff7900" data-rest="#272727" data-cell="16"></span><span>Build With Us</span><i class="tri"></i></a>
     </div>
-  </div>
-</section>
-
-<!-- ============ News ============ -->
-<style>
-.news{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 var(--frame);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.ni{display:flex;gap:1.125rem;padding:.75rem .7rem .75rem .7rem}
-.ni+.ni{border-left:1px solid var(--line)}
-.ni__img{width:7.9375rem;height:7.9375rem;flex:none;overflow:hidden}
-.ni__img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.ni:hover .ni__img img{transform:scale(1.08)}
-.ni div:last-child{display:flex;flex-direction:column;justify-content:space-between;padding:.45rem 0}
-.ni h3{font:400 1.125rem/1.36 var(--sans);color:#a3a3a3;transition:color .3s}
-.ni:hover h3{color:var(--ink)}
-.ni span{font:400 1rem/1.36 var(--mono);color:#a3a3a3}
-.ni span::after{content:" \2197";color:var(--orange)}
-@media (max-width:760px){.news{grid-template-columns:1fr}.ni+.ni{border-left:0;border-top:1px solid var(--line)}}
-</style>
-<section class="sec" aria-label="News" data-frame>
-  <div class="news">
-    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="0"><img src="assets/placeholder.jpg" alt="" style="object-position:30% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
-    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="120"><img src="assets/placeholder.jpg" alt="" style="object-position:60% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
-    <a class="ni" href="#top"><div class="ni__img" data-dither="reveal" data-style="flip" data-content="media" data-color="#0d0d0d" data-ink="#f4f2ef" data-cell="18" data-delay="240"><img src="assets/placeholder.jpg" alt="" style="object-position:85% 50%"></div><div><h3>Starfish Space's First Otter Is Going to Space</h3><span>READ STORY</span></div></a>
   </div>
 </section>
 
